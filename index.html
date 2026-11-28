@@ -87,6 +87,31 @@ footer{border:0;border-top:1px solid var(--line)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Navigation and project details */
+section[id]{scroll-margin-top:100px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.91);backdrop-filter:blur(14px)}
+.hero{position:relative;isolation:isolate}
+.hero::before{
+  position:absolute;z-index:-1;inset:0;content:"";pointer-events:none;
+  background:radial-gradient(circle,#ffffff30 1px,transparent 1.5px) 0 0 / 11px 11px;
+  mask-image:radial-gradient(ellipse at 85% 45%,black,transparent 55%);
+}
+.hero h1{text-wrap:balance}
+.portrait{background:#171717;box-shadow:12px 12px 0 #ffffff12}
+.project-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 18px;width:100%;margin-top:auto}
+.project-actions .project-link{margin-top:0;min-height:34px}
+.project-details{min-width:0;flex:1}
+.project-details[open]{flex-basis:100%;order:2}
+.project-details summary{display:inline-flex;align-items:center;gap:9px;cursor:pointer;list-style:none;color:var(--muted);border-bottom:1px solid #555;min-height:34px;font-weight:650}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary::after{content:"+";font-size:1.15em}
+.project-details[open] summary::after{content:"−"}
+.project-details summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.details-copy{margin-top:12px;padding:13px 15px;border-left:2px solid #737373;background:#202020}
+.details-copy p{margin:4px 0 0;font-size:.95rem}
+header nav a[aria-current="location"]{color:white;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:480px){section[id]{scroll-margin-top:135px}}
 </style>
 </head>
 <body class="wrap">
@@ -123,7 +148,16 @@ footer{border:0;border-top:1px solid var(--line)}
         <span class="category" data-text="client">Site para cliente</span>
         <h3>Estação Revalida</h3>
         <p data-text="revalida">Site desenvolvido para o projeto Estação Revalida.</p>
-        <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+        <div class="project-actions">
+          <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <details class="project-details">
+            <summary><span data-text="projectDetails">Detalhes</span></summary>
+            <div class="details-copy">
+              <strong data-text="revalidaDetailTitle">Presença no Google</strong>
+              <p data-text="revalidaDetailCopy">Ajustes no nome do site nos metadados e nos dados estruturados para identificar a marca Estação Revalida.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </article>
 <article class="project cgex">
@@ -132,7 +166,16 @@ footer{border:0;border-top:1px solid var(--line)}
         <span class="category" data-text="dashboard">Bot e painel web</span>
         <h3>CGEx</h3>
         <p data-text="cgex">Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.</p>
-        <a class="project-link" href="https://cgex-control-center-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+        <div class="project-actions">
+          <a class="project-link" href="https://cgex-control-center-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <details class="project-details">
+            <summary><span data-text="projectDetails">Detalhes</span></summary>
+            <div class="details-copy">
+              <strong data-text="cgexDetailTitle">Atendimento e operação</strong>
+              <p data-text="cgexDetailCopy">O painel reúne tickets, histórico de atendimentos e métricas por semana. O bot cuida da verificação de membros no Discord.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </article>
 <article class="project cema">
@@ -141,7 +184,16 @@ footer{border:0;border-top:1px solid var(--line)}
         <span class="category" data-text="school">Site escolar</span>
         <h3>CEMA</h3>
         <p data-text="cema">Site desenvolvido para a escola CEMA.</p>
-        <a class="project-link" href="https://cema-eight.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+        <div class="project-actions">
+          <a class="project-link" href="https://cema-eight.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <details class="project-details">
+            <summary><span data-text="projectDetails">Detalhes</span></summary>
+            <div class="details-copy">
+              <strong data-text="cemaDetailTitle">Projeto escolar</strong>
+              <p data-text="cemaDetailCopy">O CEMA é o site da escola. Dá pra navegar pelo projeto no link ao lado.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </article>
     </div>
@@ -170,7 +222,13 @@ footer{border:0;border-top:1px solid var(--line)}
       projects: 'Projetos', skills: 'Tecnologias', contact: 'Contato',
       intro: 'Sou Miguel.',
       bio: 'Estudo Técnico em Informática no IFMS, Campus Ponta Porã. Desenvolvo sites, bots e painéis web.',
-      seeProjects: 'Ver projetos', visit: 'Abrir projeto',
+      seeProjects: 'Ver projetos', visit: 'Abrir projeto', projectDetails: 'Detalhes',
+      revalidaDetailTitle: 'Presença no Google',
+      revalidaDetailCopy: 'Ajustes no nome do site nos metadados e nos dados estruturados para identificar a marca Estação Revalida.',
+      cgexDetailTitle: 'Atendimento e operação',
+      cgexDetailCopy: 'O painel reúne tickets, histórico de atendimentos e métricas por semana. O bot cuida da verificação de membros no Discord.',
+      cemaDetailTitle: 'Projeto escolar',
+      cemaDetailCopy: 'O CEMA é o site da escola. Dá pra navegar pelo projeto no link ao lado.',
       client: 'Site para cliente', dashboard: 'Bot e painel web', school: 'Site escolar',
       cema: 'Site desenvolvido para a escola CEMA.',
       revalida: 'Site desenvolvido para o projeto Estação Revalida.',
@@ -182,7 +240,13 @@ footer{border:0;border-top:1px solid var(--line)}
       projects: 'Projects', skills: 'Technologies', contact: 'Contact',
       intro: 'I’m Miguel.',
       bio: 'I’m pursuing a technical diploma in IT at IFMS, Ponta Porã Campus. I build websites, bots, and web dashboards.',
-      seeProjects: 'View projects', visit: 'Open project',
+      seeProjects: 'View projects', visit: 'Open project', projectDetails: 'Details',
+      revalidaDetailTitle: 'Google search presence',
+      revalidaDetailCopy: 'Updated the site name in its metadata and structured data to identify the Estação Revalida brand.',
+      cgexDetailTitle: 'Support and operations',
+      cgexDetailCopy: 'The dashboard brings together tickets, support history, and weekly metrics. The bot verifies Discord members.',
+      cemaDetailTitle: 'School project',
+      cemaDetailCopy: 'CEMA is the school website. Follow the project link to explore it.',
       client: 'Client website', dashboard: 'Bot and web dashboard', school: 'School website',
       cema: 'A website built for CEMA school.',
       revalida: 'A website I built for Estação Revalida.',
@@ -236,6 +300,22 @@ footer{border:0;border-top:1px solid var(--line)}
       observer.observe(element);
     }
   }
+  const sectionLinks = document.querySelectorAll('header nav a');
+  const sections = Array.from(sectionLinks, link => document.getElementById(link.hash.slice(1)));
+
+  function updateActiveSection() {
+    const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+    const readingLine = headerBottom + (window.innerHeight - headerBottom) * 0.22;
+    const currentSection = sections.findLast(section => section.getBoundingClientRect().top <= readingLine);
+    for (const link of sectionLinks) {
+      if (link.hash === '#' + currentSection?.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+  updateActiveSection();
 </script>
 </body>
 </html>

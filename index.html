@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e18">
+<meta name="description" content="Portfólio de Miguel, estudante de Técnico em Informática no IFMS e desenvolvedor de sites, bots e painéis web.">
+<title>Miguel — Portfólio</title>
+<style>
+:root{color-scheme:dark;--bg:#100e18;--panel:#191624;--ink:#faf6ff;--muted:#c0b7d1;--accent:#d8b8ff;--line:#3b304c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#302049,transparent 38rem),var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+header,nav,.actions,footer,.languages{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding-block:20px}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:1.35rem}
+nav{gap:20px;color:var(--muted)}
+.languages{gap:3px;border:1px solid var(--line);padding:4px;border-radius:12px}
+button,.button{border-radius:8px;padding:8px 12px;font:inherit;font-weight:650;cursor:pointer}
+button{color:var(--muted);background:transparent;border:0}
+button[aria-pressed=true],.primary{background:var(--accent);color:#20152d}
+.primary:hover{background:#ebd6ff;color:#20152d}
+.button{display:inline-block;border:1px solid var(--line);padding:10px 16px}
+.hero{min-height:420px;display:grid;align-content:center;padding-block:55px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3.2rem,10vw,7.5rem);line-height:.99;letter-spacing:-.075em}
+h2{font-size:clamp(2rem,6vw,3.35rem);letter-spacing:-.055em;line-height:1.08;margin-bottom:22px}
+h3{font-size:1.45rem;letter-spacing:-.03em}
+p{color:var(--muted)}
+.hero p{max-width:49ch;margin:22px 0 26px;font-size:1.16rem}
+section{padding-block:40px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:24px;min-height:150px}
+.project:first-child{grid-column:1/-1;background:linear-gradient(115deg,#2c2040,#191624)}
+.project p{margin-top:8px}
+.skills{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin:0;padding:0}
+.skills li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:11px 16px}
+.skills img{width:22px;height:22px;object-fit:contain}
+.contact{border-top:1px solid var(--line)}
+.contact p{margin-bottom:18px}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:540px){nav{order:3;width:100%}.projects{grid-template-columns:1fr}.hero{min-height:350px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="wrap">
+<header>
+  <a class="brand" href="#">miguel.</a>
+  <nav>
+    <a href="#projetos" data-text="projects">Projetos</a>
+    <a href="#tecnologias" data-text="skills">Tecnologias</a>
+    <a href="#contato" data-text="contact">Contato</a>
+  </nav>
+  <div class="languages" role="group" aria-label="Idioma">
+    <button type="button" data-language="pt-BR" lang="pt-BR" aria-pressed="true">PT-BR</button>
+    <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="intro">
+    <h1 id="intro" data-text="intro">Sou Miguel.</h1>
+    <p data-text="bio">Estudo Técnico em Informática no IFMS, Campus Ponta Porã. Desenvolvo sites, bots e painéis web.</p>
+    <div class="actions">
+      <a class="button primary" href="#projetos" data-text="seeProjects">Ver projetos</a>
+      <a class="button" href="https://github.com/mingauzx">GitHub</a>
+    </div>
+  </section>
+  <section id="projetos">
+    <h2 data-text="projects">Projetos</h2>
+    <div class="projects">
+      <article class="project"><h3>Estação Revalida</h3><p data-text="revalida">Site desenvolvido para o projeto Estação Revalida.</p></article>
+      <article class="project"><h3>CGEx</h3><p data-text="cgex">Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.</p></article>
+      <article class="project"><h3>CEMA</h3></article>
+    </div>
+  </section>
+  <section id="tecnologias">
+    <h2 data-text="skills">Tecnologias</h2>
+    <ul class="skills">
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React Native</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="">JavaScript</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="">Java</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="">Git</li>
+    </ul>
+  </section>
+  <section id="contato" class="contact">
+    <h2 data-text="contactTitle">Bora conversar?</h2>
+    <p data-text="contactCopy">Tem um projeto em mente? Me chama.</p>
+    <div class="actions"><a class="button primary" href="https://wa.me/5567992465983">WhatsApp</a></div>
+  </section>
+</main>
+<footer><span>Miguel</span><a href="https://github.com/mingauzx">GitHub</a></footer>
+<script>
+  const translations = {
+    'pt-BR': {
+      title: 'Miguel — Portfólio', language: 'Idioma',
+      projects: 'Projetos', skills: 'Tecnologias', contact: 'Contato',
+      intro: 'Sou Miguel.',
+      bio: 'Estudo Técnico em Informática no IFMS, Campus Ponta Porã. Desenvolvo sites, bots e painéis web.',
+      seeProjects: 'Ver projetos',
+      revalida: 'Site desenvolvido para o projeto Estação Revalida.',
+      cgex: 'Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.',
+      contactTitle: 'Bora conversar?', contactCopy: 'Tem um projeto em mente? Me chama.'
+    },
+    en: {
+      title: 'Miguel — Portfolio', language: 'Language',
+      projects: 'Projects', skills: 'Technologies', contact: 'Contact',
+      intro: 'I’m Miguel.',
+      bio: 'I’m pursuing a technical diploma in IT at IFMS, Ponta Porã Campus. I build websites, bots, and web dashboards.',
+      seeProjects: 'View projects',
+      revalida: 'A website I built for Estação Revalida.',
+      cgex: 'A Discord bot and web dashboard with tickets, member verification, and weekly metrics.',
+      contactTitle: 'Let’s talk', contactCopy: 'Have a project in mind? Get in touch.'
+    }
+  };
+
+  const languageButtons = document.querySelectorAll('[data-language]');
+  const translatedElements = document.querySelectorAll('[data-text]');
+  const languageGroup = document.querySelector('.languages');
+  const preferenceKey = 'portfolio-miguel-language';
+
+  function storagePreference(language) {
+    try {
+      if (language) localStorage.setItem(preferenceKey, language);
+      else return localStorage.getItem(preferenceKey);
+    } catch {
+      return null;
+    }
+  }
+
+  function setLanguage(language) {
+    const copy = translations[language];
+    document.documentElement.lang = language;
+    document.title = copy.title;
+    languageGroup.setAttribute('aria-label', copy.language);
+    for (const element of translatedElements) element.textContent = copy[element.dataset.text];
+    for (const button of languageButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    }
+  }
+
+  setLanguage(storagePreference() === 'en' ? 'en' : 'pt-BR');
+  for (const button of languageButtons) {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.language);
+      storagePreference(button.dataset.language);
+    });
+  }
+</script>
+</body>
+</html>

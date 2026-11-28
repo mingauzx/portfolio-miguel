@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0b0b0b">
 <meta name="description" content="Portfólio de Miguel, estudante de Técnico em Informática no IFMS e desenvolvedor de sites, bots e painéis web.">
 <title>Miguel — Portfólio</title>
+<link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/220235344?v=4&amp;s=64">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0b;--ink:#f5f5f1;--muted:#b5b5af;--line:#353535}
 *{box-sizing:border-box}
@@ -112,6 +113,9 @@ header{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.91);backdrop-fi
 .details-copy p{margin:4px 0 0;font-size:.95rem}
 header nav a[aria-current="location"]{color:white;text-decoration:underline;text-underline-offset:6px}
 @media(max-width:480px){section[id]{scroll-margin-top:135px}}
+.project-actions .source-link{margin-top:0;min-height:34px;color:var(--muted)}
+.project-actions .source-link:hover{color:var(--ink)}
+.source-private{display:inline-flex;align-items:center;min-height:34px;color:var(--muted);font-size:.88rem}
 </style>
 </head>
 <body class="wrap">
@@ -150,6 +154,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
         <p data-text="revalida">Site desenvolvido para o projeto Estação Revalida.</p>
         <div class="project-actions">
           <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <a class="project-link source-link" href="https://github.com/mingauzx/estacao-revalida" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
           <details class="project-details">
             <summary><span data-text="projectDetails">Detalhes</span></summary>
             <div class="details-copy">
@@ -168,6 +173,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
         <p data-text="cgex">Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.</p>
         <div class="project-actions">
           <a class="project-link" href="https://cgex-control-center-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <span class="source-private" data-text="privateSource">Código privado</span>
           <details class="project-details">
             <summary><span data-text="projectDetails">Detalhes</span></summary>
             <div class="details-copy">
@@ -186,6 +192,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
         <p data-text="cema">Site desenvolvido para a escola CEMA.</p>
         <div class="project-actions">
           <a class="project-link" href="https://cema-eight.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <a class="project-link source-link" href="https://github.com/mingauzx/cema" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
           <details class="project-details">
             <summary><span data-text="projectDetails">Detalhes</span></summary>
             <div class="details-copy">
@@ -223,6 +230,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
       intro: 'Sou Miguel.',
       bio: 'Estudo Técnico em Informática no IFMS, Campus Ponta Porã. Desenvolvo sites, bots e painéis web.',
       seeProjects: 'Ver projetos', visit: 'Abrir projeto', projectDetails: 'Detalhes',
+      sourceCode: 'Código-fonte', privateSource: 'Código privado',
       revalidaDetailTitle: 'Presença no Google',
       revalidaDetailCopy: 'Ajustes no nome do site nos metadados e nos dados estruturados para identificar a marca Estação Revalida.',
       cgexDetailTitle: 'Atendimento e operação',
@@ -241,6 +249,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
       intro: 'I’m Miguel.',
       bio: 'I’m pursuing a technical diploma in IT at IFMS, Ponta Porã Campus. I build websites, bots, and web dashboards.',
       seeProjects: 'View projects', visit: 'Open project', projectDetails: 'Details',
+      sourceCode: 'Source code', privateSource: 'Private repository',
       revalidaDetailTitle: 'Google search presence',
       revalidaDetailCopy: 'Updated the site name in its metadata and structured data to identify the Estação Revalida brand.',
       cgexDetailTitle: 'Support and operations',

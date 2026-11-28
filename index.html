@@ -116,6 +116,8 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
 .project-actions .source-link{margin-top:0;min-height:34px;color:var(--muted)}
 .project-actions .source-link:hover{color:var(--ink)}
 .source-private{display:inline-flex;align-items:center;min-height:34px;color:var(--muted);font-size:.88rem}
+.project-tech{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 16px}
+.project-tech li{padding:3px 9px;border:1px solid var(--line);border-radius:99px;background:#222;color:var(--ink);font:600 .72rem/1.4 system-ui,sans-serif}
 </style>
 </head>
 <body class="wrap">
@@ -152,6 +154,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
         <span class="category" data-text="client">Site para cliente</span>
         <h3>Estação Revalida</h3>
         <p data-text="revalida">Site desenvolvido para o projeto Estação Revalida.</p>
+        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="https://github.com/mingauzx/estacao-revalida" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
@@ -171,6 +174,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
         <span class="category" data-text="dashboard">Bot e painel web</span>
         <h3>CGEx</h3>
         <p data-text="cgex">Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.</p>
+        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Discord.js</li><li>PostgreSQL</li><li>SQL</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cgex-control-center-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <span class="source-private" data-text="privateSource">Código privado</span>
@@ -190,6 +194,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
         <span class="category" data-text="school">Site escolar</span>
         <h3>CEMA</h3>
         <p data-text="cema">Site desenvolvido para a escola CEMA.</p>
+        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>JSON-LD</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cema-eight.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="https://github.com/mingauzx/cema" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
@@ -208,11 +213,19 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
   <section id="tecnologias">
     <h2 data-text="skills">Tecnologias</h2>
     <ul class="skills">
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React Native</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="">JavaScript</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="">Java</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="">Git</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy">HTML</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" loading="lazy">CSS</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" loading="lazy">SQL</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node.js</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" loading="lazy">Express</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/discordjs/discordjs-original.svg" alt="" loading="lazy">Discord.js</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/json/json-original.svg" alt="" loading="lazy">JSON-LD</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy">React</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy">React Native</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy">Java</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy">Git</li>
     </ul>
   </section>
   <section id="contato" class="contact">

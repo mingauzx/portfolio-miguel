@@ -157,17 +157,23 @@ main .contact{background:#efefeb}
 @media(max-width:700px){.about-card{grid-template-columns:1fr}.hero h1{font-size:clamp(3.9rem,12vw,6.5rem)}}
 @media(max-width:480px){header nav{column-gap:12px;font-size:.87rem}}
 
-.eb-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:center;padding:clamp(22px,5vw,55px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#252421,#161616)}
-.eb-card p{margin-bottom:14px}
-.eb-card .project-link{width:fit-content}
+
+
 .tech-map{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tech-map li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:8px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
 .tech-map li>a{font-weight:700;width:fit-content}
 .tech-map li>a:hover{text-decoration:underline}
 .tech-map li>span{color:var(--muted)}
 article[id]{scroll-margin-top:115px}
-@media(max-width:700px){.eb-card,.tech-map li{grid-template-columns:1fr}}
+@media(max-width:700px){.tech-map li{grid-template-columns:1fr}}
 @media(max-width:560px){header nav{order:3;width:100%;row-gap:5px}article[id],section[id]{scroll-margin-top:160px}}
+
+.project.eb-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.tech-map li{align-items:start}
+.tech-tools>span{color:var(--muted)}
+.tech-icons{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.tech-icons img{box-sizing:content-box;display:block;padding:5px;border-radius:7px;background:#eceae5;object-fit:contain}
+@media(max-width:700px){.project.eb-card{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="wrap">
@@ -248,13 +254,17 @@ article[id]{scroll-margin-top:115px}
   </section>
   <section id="em-desenvolvimento">
     <h2 data-text="wip">Em desenvolvimento</h2>
-    <article class="eb-card" id="projeto-eb">
-      <h3>EB do Alpha</h3>
-      <div>
-        <p data-text="ebDescription">Estou desenvolvendo a Central de Boas-vindas do EB do Alpha. No painel, dá para personalizar mensagens de entrada, pré-visualizar o resultado e selecionar canais, cargos e emojis pelo nome.</p>
+    <article class="project eb-card" id="projeto-eb">
+      <div class="project-art" aria-hidden="true">
+        <div class="preview"><iframe title="Prévia do site do EB do Alpha" src="https://eb-do-alpha-production.up.railway.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="project-copy">
+        <h3>EB do Alpha</h3>
+        <p data-text="ebDescription">Plataforma da comunidade do EB do Alpha no Roblox. Reúne perfil militar, hierarquias, acompanhamento de CDP e ferramentas de promoção.</p>
         <div class="project-actions">
-        <a class="project-link" href="https://eb-do-alpha-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
-        <a class="project-link source-link" href="https://github.com/mingauzx/eb-bot" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://eb-do-alpha-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <span class="source-private" data-text="privateSource">Código privado</span>
+        </div>
       </div>
     </article>
   </section>
@@ -267,11 +277,11 @@ article[id]{scroll-margin-top:115px}
   <section id="tecnologias">
     <h2 data-text="skills">Tecnologias</h2>
     <ul class="tech-map">
-      <li><a href="#projeto-cgex">CGEx <span aria-hidden="true">↗</span></a><span>HTML · CSS · JavaScript · Node.js · Express · Discord.js · PostgreSQL · SQL</span></li>
-      <li><a href="#projeto-revalida">Estação Revalida <span aria-hidden="true">↗</span></a><span>HTML · CSS · JavaScript</span></li>
-      <li><a href="#projeto-cema">CEMA <span aria-hidden="true">↗</span></a><span>HTML · CSS · JavaScript · JSON-LD</span></li>
-      <li><a href="#projeto-eb">EB do Alpha <span aria-hidden="true">↗</span></a><span>Node.js · Discord.js · PostgreSQL</span></li>
-      <li><strong data-text="studyStack">Estudos e prática</strong><span>React · React Native · Java · Git</span></li>
+      <li><a href="#projeto-cgex">CGEx <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>HTML · CSS · JavaScript · Node.js · Express · Discord.js · PostgreSQL · SQL</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" title="Node.js" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" title="Express" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/discordjs/discordjs-original.svg" alt="" title="Discord.js" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" title="PostgreSQL" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" title="SQL" width="23" height="23" loading="lazy"></div></div></li>
+      <li><a href="#projeto-revalida">Estação Revalida <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>HTML · CSS · JavaScript</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"></div></div></li>
+      <li><a href="#projeto-cema">CEMA <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>HTML · CSS · JavaScript · JSON-LD</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/json/json-original.svg" alt="" title="JSON-LD" width="23" height="23" loading="lazy"></div></div></li>
+      <li><a href="#projeto-eb">EB do Alpha <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>Vue · JavaScript · Node.js · Express · PostgreSQL</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" alt="" title="Vue" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" title="Node.js" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" title="Express" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" title="PostgreSQL" width="23" height="23" loading="lazy"></div></div></li>
+      <li><strong data-text="studyStack">Estudos e prática</strong><div class="tech-tools"><span>React · React Native · Java · Git</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" title="React" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" title="React Native" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" title="Java" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" title="Git" width="23" height="23" loading="lazy"></div></div></li>
     </ul>
   </section>
   <section id="contato" class="contact">
@@ -287,7 +297,7 @@ article[id]{scroll-margin-top:115px}
   const translations = {
     'pt-BR': {
       wip: "Em desenvolvimento",
-      ebDescription: "Estou desenvolvendo a Central de Boas-vindas do EB do Alpha. No painel, dá para personalizar mensagens de entrada, pré-visualizar o resultado e selecionar canais, cargos e emojis pelo nome.",
+      ebDescription: "Plataforma da comunidade do EB do Alpha no Roblox. Reúne perfil militar, hierarquias, acompanhamento de CDP e ferramentas de promoção.",
       caseStudy: "Ver estudo de caso",
       studyStack: "Estudos e prática",
       about: "Sobre mim",
@@ -315,7 +325,7 @@ article[id]{scroll-margin-top:115px}
     },
     en: {
       wip: "In development",
-      ebDescription: "I’m building EB do Alpha’s welcome dashboard. Admins can customize welcome messages, preview the result, and select channels, roles, and emojis by name.",
+      ebDescription: "A web platform for the EB do Alpha community on Roblox, with member profiles, ranks, CDP progress tracking, and promotion tools.",
       caseStudy: "View case study",
       studyStack: "Coursework and practice",
       about: "About me",

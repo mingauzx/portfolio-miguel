@@ -61,10 +61,10 @@ section:not(.hero){padding-block:clamp(48px,8vw,90px)}
 .project-link{display:flex;align-items:center;gap:12px;margin-top:auto;border-bottom:1px solid #777;padding-bottom:3px;font-weight:700}
 .project-link span+span{transition:transform .25s}
 .project-link:hover span+span{transform:translate(3px,-3px)}
-.skills{list-style:none;display:flex;gap:11px;flex-wrap:wrap;margin:0;padding:0}
-.skills li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#171717;border-radius:9px;padding:12px 17px;transition:transform .2s,border-color .2s}
-.skills li:hover{transform:translateY(-3px);border-color:#aaa}
-.skills img{width:22px;height:22px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1)}
+
+
+
+
 main .contact{border-radius:15px;padding:clamp(26px,6vw,70px);background:#efefeb;color:#101010;margin:16px 0 45px}
 .contact p{color:#424242;margin-bottom:20px}
 .contact .primary{color:white;background:#111}
@@ -156,6 +156,18 @@ main .contact{background:#efefeb}
 .contact h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.06em}
 @media(max-width:700px){.about-card{grid-template-columns:1fr}.hero h1{font-size:clamp(3.9rem,12vw,6.5rem)}}
 @media(max-width:480px){header nav{column-gap:12px;font-size:.87rem}}
+
+.eb-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:center;padding:clamp(22px,5vw,55px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#252421,#161616)}
+.eb-card p{margin-bottom:14px}
+.eb-card .project-link{width:fit-content}
+.tech-map{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tech-map li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:8px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tech-map li>a{font-weight:700;width:fit-content}
+.tech-map li>a:hover{text-decoration:underline}
+.tech-map li>span{color:var(--muted)}
+article[id]{scroll-margin-top:115px}
+@media(max-width:700px){.eb-card,.tech-map li{grid-template-columns:1fr}}
+@media(max-width:560px){header nav{order:3;width:100%;row-gap:5px}article[id],section[id]{scroll-margin-top:160px}}
 </style>
 </head>
 <body class="wrap">
@@ -163,6 +175,7 @@ main .contact{background:#efefeb}
   <a class="brand" href="#">miguel.</a>
   <nav>
     <a href="#projetos" data-text="projects">Projetos</a>
+    <a href="#em-desenvolvimento" data-text="wip">Em desenvolvimento</a>
     <a href="#sobre" data-text="about">Sobre mim</a>
     <a href="#tecnologias" data-text="skills">Tecnologias</a>
     <a href="#contato" data-text="contact">Contato</a>
@@ -188,7 +201,7 @@ main .contact{background:#efefeb}
   <section id="projetos">
     <div class="section-heading"><h2 data-text="projects">Projetos</h2><p data-text="workIntro">Sites publicados e ferramentas que desenvolvi para clientes, escolas e comunidades no Discord.</p></div>
     <div class="projects">
-    <article class="project cgex">
+    <article class="project cgex" id="projeto-cgex">
       <div class="project-art"><div class="demo"><div class="demo-top"><strong>CGEx</strong><small data-text="demoLabel">Demonstração · dados fictícios</small></div><div class="demo-grid"><div class="demo-weeks"><strong data-text="demoWeeks">Semanas</strong><button type="button" aria-pressed="true" data-week="0">16–22/11</button><button type="button" aria-pressed="false" data-week="1">09–15/11</button><button type="button" aria-pressed="false" data-week="2">02–08/11</button></div><div><strong data-text="demoMetrics">Atendimentos na semana</strong><output class="demo-total" aria-live="polite">35</output><div class="demo-bars" aria-hidden="true"><i style="--height:38%"></i><i style="--height:53%"></i><i style="--height:71%"></i><i style="--height:62%"></i><i style="--height:88%"></i><i style="--height:74%"></i><i style="--height:55%"></i></div></div></div><div class="demo-tickets"><strong data-text="demoTickets">Tickets recentes</strong><small data-text="demoOne">#102 · Verificação · Aberto</small><small data-text="demoTwo">#101 · Atendimento · Encerrado</small></div></div></div>
       <div class="project-copy">
         <span class="category" data-text="dashboard">Bot e painel web</span>
@@ -197,12 +210,13 @@ main .contact{background:#efefeb}
         <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Discord.js</li><li>PostgreSQL</li><li>SQL</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cgex-control-center-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <a class="project-link source-link" href="./cgex.html"><span data-text="caseStudy">Ver estudo de caso</span><span aria-hidden="true">↗</span></a>
           <span class="source-private" data-text="privateSource">Código privado</span>
           
         </div>
       </div>
     </article>
-        <article class="project revalida">
+        <article class="project revalida" id="projeto-revalida">
       <div class="project-art" aria-hidden="true"><div class="preview"><iframe title="Estação Revalida" src="https://estacao-revalida.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
       <div class="project-copy">
         <span class="category" data-text="client">Site para cliente</span>
@@ -216,7 +230,7 @@ main .contact{background:#efefeb}
         </div>
       </div>
     </article>
-<article class="project cema">
+<article class="project cema" id="projeto-cema">
       <div class="project-art" aria-hidden="true"><div class="preview"><iframe title="CEMA no desktop" src="https://cema-eight.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div><div class="preview phone"><iframe title="CEMA no celular" src="https://cema-eight.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
       <div class="project-copy">
         <span class="category" data-text="school">Site escolar</span>
@@ -232,6 +246,16 @@ main .contact{background:#efefeb}
     </article>
     </div>
   </section>
+  <section id="em-desenvolvimento">
+    <h2 data-text="wip">Em desenvolvimento</h2>
+    <article class="eb-card" id="projeto-eb">
+      <h3>EB do Alpha</h3>
+      <div>
+        <p data-text="ebDescription">Estou desenvolvendo a Central de Boas-vindas do EB do Alpha. No painel, dá para personalizar mensagens de entrada, pré-visualizar o resultado e selecionar canais, cargos e emojis pelo nome.</p>
+        <a class="project-link" href="https://github.com/mingauzx/eb-bot"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </section>
   <section id="sobre" aria-labelledby="about-title">
     <div class="about-card">
       <div><h2 id="about-title" data-text="aboutTitle">Um pouco sobre mim</h2><p data-text="aboutBody">Sou estudante de Técnico em Informática no IFMS, Campus Ponta Porã. Trabalho com sites institucionais, automações para Discord e painéis que ajudam equipes a acompanhar o trabalho do dia a dia.</p></div>
@@ -240,20 +264,12 @@ main .contact{background:#efefeb}
   </section>
   <section id="tecnologias">
     <h2 data-text="skills">Tecnologias</h2>
-    <ul class="skills">
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy">HTML</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" loading="lazy">CSS</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" loading="lazy">SQL</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node.js</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" loading="lazy">Express</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/discordjs/discordjs-original.svg" alt="" loading="lazy">Discord.js</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/json/json-original.svg" alt="" loading="lazy">JSON-LD</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy">React</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy">React Native</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy">Java</li>
-      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy">Git</li>
+    <ul class="tech-map">
+      <li><a href="#projeto-cgex">CGEx <span aria-hidden="true">↗</span></a><span>HTML · CSS · JavaScript · Node.js · Express · Discord.js · PostgreSQL · SQL</span></li>
+      <li><a href="#projeto-revalida">Estação Revalida <span aria-hidden="true">↗</span></a><span>HTML · CSS · JavaScript</span></li>
+      <li><a href="#projeto-cema">CEMA <span aria-hidden="true">↗</span></a><span>HTML · CSS · JavaScript · JSON-LD</span></li>
+      <li><a href="#projeto-eb">EB do Alpha <span aria-hidden="true">↗</span></a><span>Node.js · Discord.js · PostgreSQL</span></li>
+      <li><strong data-text="studyStack">Estudos e prática</strong><span>React · React Native · Java · Git</span></li>
     </ul>
   </section>
   <section id="contato" class="contact">
@@ -266,6 +282,10 @@ main .contact{background:#efefeb}
 <script>
   const translations = {
     'pt-BR': {
+      wip: "Em desenvolvimento",
+      ebDescription: "Estou desenvolvendo a Central de Boas-vindas do EB do Alpha. No painel, dá para personalizar mensagens de entrada, pré-visualizar o resultado e selecionar canais, cargos e emojis pelo nome.",
+      caseStudy: "Ver estudo de caso",
+      studyStack: "Estudos e prática",
       about: "Sobre mim",
       aboutTitle: "Um pouco sobre mim",
       aboutBody: "Sou estudante de Técnico em Informática no IFMS, Campus Ponta Porã. Trabalho com sites institucionais, automações para Discord e painéis que ajudam equipes a acompanhar o trabalho do dia a dia.",
@@ -290,6 +310,10 @@ main .contact{background:#efefeb}
       contactTitle: 'Bora conversar?', contactCopy: 'Tem um projeto em mente? Me chama.'
     },
     en: {
+      wip: "In development",
+      ebDescription: "I’m building EB do Alpha’s welcome dashboard. Admins can customize welcome messages, preview the result, and select channels, roles, and emojis by name.",
+      caseStudy: "View case study",
+      studyStack: "Coursework and practice",
       about: "About me",
       aboutTitle: "A little about me",
       aboutBody: "I study IT at IFMS, Ponta Porã Campus. I build institutional websites, Discord automations, and dashboards that help teams keep track of their day-to-day work.",
@@ -356,7 +380,7 @@ main .contact{background:#efefeb}
       }
     }, { threshold: 0.12 });
 
-    for (const element of document.querySelectorAll('.project, .skills, .contact')) {
+    for (const element of document.querySelectorAll('.project, .tech-map, .contact')) {
       observer.observe(element);
     }
   }

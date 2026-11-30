@@ -26,7 +26,7 @@ button{padding:5px 11px;border:0;background:transparent;color:var(--muted);curso
 button[aria-pressed=true],.primary{background:var(--ink);color:#101010}
 .button{display:inline-flex;align-items:center;gap:13px;border:1px solid #666;padding:11px 19px;transition:transform .25s,background .25s,color .25s}
 .button:hover{transform:translateY(-3px);background:white;color:#101010}
-.hero{padding-block:clamp(56px,10vw,118px);display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:clamp(24px,6vw,88px);border-bottom:1px solid var(--line)}
+.hero{padding-block:clamp(56px,10vw,118px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,6vw,88px);border-bottom:1px solid var(--line)}
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{line-height:.98;letter-spacing:-.075em}
 h1{font-size:clamp(4rem,11vw,10rem);font-weight:865}
@@ -34,31 +34,29 @@ h2{font-size:clamp(2.75rem,7vw,5.8rem);margin-bottom:28px}
 h3{font-size:clamp(2rem,5vw,3.5rem)}
 p{color:var(--muted)}
 .hero p{max-width:44ch;margin:24px 0 27px;font-size:clamp(1rem,2vw,1.25rem)}
-.portrait{position:relative;isolation:isolate;width:min(100%,350px);justify-self:end;padding:10px;border:1px solid #5a5a5a;transform:rotate(3deg);transition:transform .45s}
+.portrait{position:relative;isolation:isolate;width:min(100%,450px);justify-self:end;padding:10px;border:1px solid #5a5a5a;transform:rotate(1.5deg);transition:transform .45s}
 .portrait:hover{transform:rotate(0)}
 .portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1)}
 .portrait figcaption{padding:10px 4px 0;color:var(--muted);font-family:monospace}
 section:not(.hero){padding-block:clamp(48px,8vw,90px)}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .project{border:1px solid var(--line);background:#141414;overflow:hidden;border-radius:14px;display:flex;flex-direction:column}
-.project:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr}
-.project-art{min-height:268px;display:grid;place-items:center;overflow:hidden;padding:32px;background-color:#242424;background-image:radial-gradient(#646464 1px,transparent 1px);background-size:13px 13px}
-.revalida .project-art{min-height:345px;background-color:#dddcd7;background-image:repeating-linear-gradient(135deg,transparent 0 12px,#00000018 12px 13px)}
-.cema .project-art{background-color:#626262;background-image:repeating-linear-gradient(0deg,transparent 0 23px,#fff2 23px 24px)}
-.mock-window{width:min(100%,420px);border:1px solid #777;background:#eeeeea;color:#0d0d0d;border-radius:10px;overflow:hidden;box-shadow:12px 18px 0 #0004;transform:rotate(-5deg);transition:transform .5s cubic-bezier(.2,.75,.25,1)}
-.project:hover .mock-window,.project:focus-within .mock-window{transform:rotate(0) scale(1.06)}
-.mock-bar{display:flex;gap:4px;padding:10px;border-bottom:1px solid #888}
-.mock-bar i{width:5px;height:5px;border-radius:50%;background:currentColor}
-.mock-content{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:132px;padding:18px;font-size:clamp(1.4rem,4vw,3.2rem);line-height:.95;letter-spacing:-.085em}
-.revalida .mock-content{min-height:155px}
-.mock-cross{font-size:1.85em;font-weight:200}
-.cgex .mock-window{background:#141414;color:white;transform:rotate(4deg)}
-.cema .mock-window{transform:rotate(-3deg)}
-.bars,.book{display:flex;align-items:end;gap:4px;height:56px;width:68px;flex-shrink:0}
-.bars i{width:20%;background:#ddd;height:38%}
-.bars i:nth-child(2){height:55%}.bars i:nth-child(3){height:48%}.bars i:nth-child(4){height:73%}.bars i:nth-child(5){height:95%}
-.book i{width:50%;height:70%;border:2px solid;border-radius:4px 11px 0 0}
-.book i+i{border-radius:11px 4px 0 0}
+.project.cgex{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.project-art{position:relative;min-width:0;display:grid;align-content:center;overflow:hidden;padding:clamp(14px,3vw,32px);background:#232323}
+.preview{position:relative;container-type:inline-size;overflow:hidden;aspect-ratio:1.7;border:1px solid #606060;border-radius:10px;background:#181818;box-shadow:0 12px 26px #0007}
+.preview iframe{position:absolute;inset:0;width:1120px;height:820px;border:0;transform:scale(calc(100cqw / 1120px));transform-origin:top left;pointer-events:none;transition:translate .45s ease}
+.preview.phone{position:absolute;right:7%;bottom:7%;width:25%;aspect-ratio:.63;border:4px solid #272727;border-radius:13px}
+.phone iframe{width:390px;height:780px;transform:scale(calc(100cqw / 390px))}
+.demo{transition:translate .45s ease}
+@media(hover:hover){.project:hover iframe,.project:hover .demo{translate:0 -7px}}
+.demo{display:grid;gap:12px;padding:clamp(12px,2vw,22px);background:#101114;border:1px solid #48454b;border-radius:12px;font-size:clamp(.68rem,1.3vw,.88rem)}
+.demo-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.demo small{display:block;color:#c6c2c9}
+.demo-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.demo-grid>div,.demo-tickets{padding:10px;border:1px solid #3b373e;border-radius:7px;background:#1a181d}
+.demo-weeks small:first-of-type{color:#ffa8a2}
+.demo-bars{display:flex;align-items:end;gap:7%;height:72px;border-bottom:1px solid #5c5158}
+.demo-bars i{flex:1;height:var(--height);background:linear-gradient(#ff8b83,#a7313c);border-radius:4px 4px 0 0}
 .project-copy{padding:clamp(20px,4vw,38px);flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .category{font:700 .73rem/1.4 monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin-bottom:11px}
 .project p{margin:14px 0 20px}
@@ -79,9 +77,8 @@ footer{border:0;border-top:1px solid var(--line)}
 @media(max-width:700px){
   .wrap{width:calc(100% - 36px)}
   .hero{grid-template-columns:1fr}
-  .portrait{justify-self:start;width:min(72%,260px)}
-  .project:first-child,.projects{display:grid;grid-template-columns:1fr}
-  .project-art,.revalida .project-art{min-height:230px}
+  .portrait{justify-self:start;width:min(88%,350px)}
+  .project.cgex,.projects{display:grid;grid-template-columns:1fr}
 }
 @media(max-width:480px){nav{order:3;width:100%;gap:14px}}
 @media(prefers-reduced-motion:reduce){
@@ -137,7 +134,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
   <section class="hero" aria-labelledby="intro">
     <div class="hero-copy reveal">
     <h1 id="intro" data-text="intro">Sou Miguel.</h1>
-    <p data-text="bio">Estudo Técnico em Informática no IFMS, Campus Ponta Porã. Desenvolvo sites, bots e painéis web.</p>
+    <p data-text="bio">Desenvolvo sites, bots para Discord e painéis web. Estudo Técnico em Informática no IFMS, Campus Ponta Porã.</p>
     <div class="actions">
       <a class="button primary" href="#projetos" data-text="seeProjects">Ver projetos</a>
       <a class="button" href="https://github.com/mingauzx">GitHub</a>
@@ -148,28 +145,8 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
   <section id="projetos">
     <h2 data-text="projects">Projetos</h2>
     <div class="projects">
-    <article class="project revalida">
-      <div class="project-art" aria-hidden="true"><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-content"><b>Estação<br>Revalida<span>.</span></b><div class="mock-cross">+</div></div></div></div>
-      <div class="project-copy">
-        <span class="category" data-text="client">Site para cliente</span>
-        <h3>Estação Revalida</h3>
-        <p data-text="revalida">Site desenvolvido para o projeto Estação Revalida.</p>
-        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        <div class="project-actions">
-          <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
-          <a class="project-link source-link" href="https://github.com/mingauzx/estacao-revalida" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
-          <details class="project-details">
-            <summary><span data-text="projectDetails">Detalhes</span></summary>
-            <div class="details-copy">
-              <strong data-text="revalidaDetailTitle">Presença no Google</strong>
-              <p data-text="revalidaDetailCopy">Ajustes no nome do site nos metadados e nos dados estruturados para identificar a marca Estação Revalida.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </article>
-<article class="project cgex">
-      <div class="project-art" aria-hidden="true"><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-content"><b>CGEx</b><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+    <article class="project cgex">
+      <div class="project-art"><div class="demo"><div class="demo-top"><strong>CGEx</strong><small data-text="demoLabel">Demonstração · dados fictícios</small></div><div class="demo-grid"><div class="demo-weeks"><strong data-text="demoWeeks">Semanas</strong><small>16–22 nov.</small><small>9–15 nov.</small><small>2–8 nov.</small></div><div><strong data-text="demoMetrics">Atendimentos na semana</strong><div class="demo-bars" aria-hidden="true"><i style="--height:38%"></i><i style="--height:53%"></i><i style="--height:71%"></i><i style="--height:62%"></i><i style="--height:88%"></i><i style="--height:74%"></i><i style="--height:55%"></i></div></div></div><div class="demo-tickets"><strong data-text="demoTickets">Tickets recentes</strong><small data-text="demoOne">#102 · Verificação · Aberto</small><small data-text="demoTwo">#101 · Atendimento · Encerrado</small></div></div></div>
       <div class="project-copy">
         <span class="category" data-text="dashboard">Bot e painel web</span>
         <h3>CGEx</h3>
@@ -188,12 +165,32 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
         </div>
       </div>
     </article>
+        <article class="project revalida">
+      <div class="project-art" aria-hidden="true"><div class="preview"><iframe title="Estação Revalida" src="https://estacao-revalida.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
+      <div class="project-copy">
+        <span class="category" data-text="client">Site para cliente</span>
+        <h3>Estação Revalida</h3>
+        <p data-text="revalida">Desenvolvi o site da Estação Revalida e ajustei sua identificação na busca do Google.</p>
+        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="project-actions">
+          <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
+          <a class="project-link source-link" href="https://github.com/mingauzx/estacao-revalida" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
+          <details class="project-details">
+            <summary><span data-text="projectDetails">Detalhes</span></summary>
+            <div class="details-copy">
+              <strong data-text="revalidaDetailTitle">Presença no Google</strong>
+              <p data-text="revalidaDetailCopy">Ajustes no nome do site nos metadados e nos dados estruturados para identificar a marca Estação Revalida.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
 <article class="project cema">
-      <div class="project-art" aria-hidden="true"><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-content"><b>CEMA</b><div class="book"><i></i><i></i></div></div></div></div>
+      <div class="project-art" aria-hidden="true"><div class="preview"><iframe title="CEMA no desktop" src="https://cema-eight.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div><div class="preview phone"><iframe title="CEMA no celular" src="https://cema-eight.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
       <div class="project-copy">
         <span class="category" data-text="school">Site escolar</span>
         <h3>CEMA</h3>
-        <p data-text="cema">Site desenvolvido para a escola CEMA.</p>
+        <p data-text="cema">Desenvolvi o site institucional da escola CEMA.</p>
         <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>JSON-LD</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cema-eight.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
@@ -241,7 +238,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
       title: 'Miguel — Portfólio', language: 'Idioma',
       projects: 'Projetos', skills: 'Tecnologias', contact: 'Contato',
       intro: 'Sou Miguel.',
-      bio: 'Estudo Técnico em Informática no IFMS, Campus Ponta Porã. Desenvolvo sites, bots e painéis web.',
+      bio: 'Desenvolvo sites, bots para Discord e painéis web. Estudo Técnico em Informática no IFMS, Campus Ponta Porã.',
       seeProjects: 'Ver projetos', visit: 'Abrir projeto', projectDetails: 'Detalhes',
       sourceCode: 'Código-fonte', privateSource: 'Código privado',
       revalidaDetailTitle: 'Presença no Google',
@@ -250,9 +247,10 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
       cgexDetailCopy: 'O painel reúne tickets, histórico de atendimentos e métricas por semana. O bot cuida da verificação de membros no Discord.',
       cemaDetailTitle: 'Projeto escolar',
       cemaDetailCopy: 'O CEMA é o site da escola. Dá pra navegar pelo projeto no link ao lado.',
+      demoLabel: 'Demonstração · dados fictícios', demoWeeks: 'Semanas', demoMetrics: 'Atendimentos na semana', demoTickets: 'Tickets recentes', demoOne: '#102 · Verificação · Aberto', demoTwo: '#101 · Atendimento · Encerrado',
       client: 'Site para cliente', dashboard: 'Bot e painel web', school: 'Site escolar',
-      cema: 'Site desenvolvido para a escola CEMA.',
-      revalida: 'Site desenvolvido para o projeto Estação Revalida.',
+      cema: 'Desenvolvi o site institucional da escola CEMA.',
+      revalida: 'Desenvolvi o site da Estação Revalida e ajustei sua identificação na busca do Google.',
       cgex: 'Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.',
       contactTitle: 'Bora conversar?', contactCopy: 'Tem um projeto em mente? Me chama.'
     },
@@ -260,7 +258,7 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
       title: 'Miguel — Portfolio', language: 'Language',
       projects: 'Projects', skills: 'Technologies', contact: 'Contact',
       intro: 'I’m Miguel.',
-      bio: 'I’m pursuing a technical diploma in IT at IFMS, Ponta Porã Campus. I build websites, bots, and web dashboards.',
+      bio: 'I build websites, Discord bots, and web dashboards. I’m pursuing a technical diploma in IT at IFMS, Ponta Porã Campus.',
       seeProjects: 'View projects', visit: 'Open project', projectDetails: 'Details',
       sourceCode: 'Source code', privateSource: 'Private repository',
       revalidaDetailTitle: 'Google search presence',
@@ -269,9 +267,10 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
       cgexDetailCopy: 'The dashboard brings together tickets, support history, and weekly metrics. The bot verifies Discord members.',
       cemaDetailTitle: 'School project',
       cemaDetailCopy: 'CEMA is the school website. Follow the project link to explore it.',
+      demoLabel: 'Demo · sample data', demoWeeks: 'Weeks', demoMetrics: 'Weekly support activity', demoTickets: 'Recent tickets', demoOne: '#102 · Verification · Open', demoTwo: '#101 · Support · Closed',
       client: 'Client website', dashboard: 'Bot and web dashboard', school: 'School website',
       cema: 'A website built for CEMA school.',
-      revalida: 'A website I built for Estação Revalida.',
+      revalida: 'I built the Estação Revalida website and updated how the brand is identified in Google Search.',
       cgex: 'A Discord bot and web dashboard with tickets, member verification, and weekly metrics.',
       contactTitle: 'Let’s talk', contactCopy: 'Have a project in mind? Get in touch.'
     }

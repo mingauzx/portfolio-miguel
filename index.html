@@ -97,15 +97,6 @@ header{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.91);backdrop-fi
 .portrait{background:#171717;box-shadow:12px 12px 0 #ffffff12}
 .project-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 18px;width:100%;margin-top:auto}
 .project-actions .project-link{margin-top:0;min-height:34px}
-.project-details{min-width:0;flex:1}
-.project-details[open]{flex-basis:100%;order:2}
-.project-details summary{display:inline-flex;align-items:center;gap:9px;cursor:pointer;list-style:none;color:var(--muted);border-bottom:1px solid #555;min-height:34px;font-weight:650}
-.project-details summary::-webkit-details-marker{display:none}
-.project-details summary::after{content:"+";font-size:1.15em}
-.project-details[open] summary::after{content:"−"}
-.project-details summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-.details-copy{margin-top:12px;padding:13px 15px;border-left:2px solid #737373;background:#202020}
-.details-copy p{margin:4px 0 0;font-size:.95rem}
 header nav a[aria-current="location"]{color:white;text-decoration:underline;text-underline-offset:6px}
 @media(max-width:480px){section[id]{scroll-margin-top:135px}}
 .project-actions .source-link{margin-top:0;min-height:34px;color:var(--muted)}
@@ -129,7 +120,6 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
 .cgex .project-art{background:radial-gradient(ellipse at 50% 0%,#47282c,#1c1719 75%)}
 .project-actions .project-link:first-child{padding:5px 12px;border:1px solid #858585;border-radius:8px;background:#efefeb;color:#121212;font-size:.88rem}
 .project-actions .project-link:first-child:hover{background:#fff}
-.project-details summary,.project-actions .source-link{font-size:.88rem}
 .demo-weeks{display:flex;flex-direction:column;gap:5px}
 .demo-weeks button{text-align:left;padding:4px 8px;font:inherit;border-radius:5px}
 .demo-weeks button[aria-pressed=true]{color:#ffe4e2;background:#65343b}
@@ -139,6 +129,33 @@ header nav a[aria-current="location"]{color:white;text-decoration:underline;text
 main .contact{background:#efefeb radial-gradient(circle,#10101020 1px,transparent 1.5px) right top / 13px 13px}
 .contact h2,.contact p{width:fit-content;background:#efefeb}
 @media(max-width:700px){.hero h1{font-size:clamp(3.7rem,12vw,6.5rem)}.portrait{width:min(100%,410px)}.projects{gap:16px}}
+
+:root{--bg:#101010;--ink:#f8f6f1;--muted:#bcbab4;--line:#373736}
+body{background:var(--bg)}
+.hero{border-bottom:0}
+.hero::before{background:repeating-linear-gradient(135deg,#fff2 0 1px,transparent 1px 14px);mask-image:radial-gradient(ellipse at 80% 45%,black,transparent 64%)}
+.hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.08em;font-size:clamp(4rem,10vw,9.2rem)}
+.portrait{border:8px solid #eae7df;border-bottom-width:0;border-radius:5px;background:#eae7df;transform:rotate(2deg);box-shadow:0 20px 50px #0007}
+.portrait figcaption{color:#302e29;border-top:0}
+#projetos{border-top:1px solid var(--line)}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px 36px;flex-wrap:wrap;margin-bottom:26px}
+.section-heading h2{margin:0}
+.section-heading p{max-width:40ch}
+.project-art{background:linear-gradient(135deg,#30302f,#1a1a1a)}
+.project-copy .project-role{margin:17px 0 20px;border-left:2px solid #63615b;padding-left:13px}
+.project-role strong{font-size:.78rem;letter-spacing:.025em}
+.project-role p{margin:4px 0 0;line-height:1.5}
+.about-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(22px,5vw,72px);align-items:center;padding:clamp(22px,5vw,66px);border:1px solid #4d4a45;border-radius:22px;background:linear-gradient(145deg,#242321,#181818)}
+.about-card h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.055em;font-size:clamp(2.5rem,5.4vw,5rem);margin-bottom:16px}
+.about-card p{max-width:54ch}
+.about-focus h3{font-size:1.1rem;letter-spacing:0;line-height:1.3;margin-bottom:10px}
+.about-focus ul{list-style:none;padding:0;margin:0}
+.about-focus li{padding:10px 0;border-top:1px solid #55514a;color:var(--muted)}
+.about-focus li::before{content:"↗";margin-right:9px;color:var(--ink)}
+main .contact{background:#efefeb}
+.contact h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.06em}
+@media(max-width:700px){.about-card{grid-template-columns:1fr}.hero h1{font-size:clamp(3.9rem,12vw,6.5rem)}}
+@media(max-width:480px){header nav{column-gap:12px;font-size:.87rem}}
 </style>
 </head>
 <body class="wrap">
@@ -146,6 +163,7 @@ main .contact{background:#efefeb radial-gradient(circle,#10101020 1px,transparen
   <a class="brand" href="#">miguel.</a>
   <nav>
     <a href="#projetos" data-text="projects">Projetos</a>
+    <a href="#sobre" data-text="about">Sobre mim</a>
     <a href="#tecnologias" data-text="skills">Tecnologias</a>
     <a href="#contato" data-text="contact">Contato</a>
   </nav>
@@ -168,25 +186,19 @@ main .contact{background:#efefeb radial-gradient(circle,#10101020 1px,transparen
     <figure class="portrait"><img src="https://avatars.githubusercontent.com/u/220235344?v=4" alt="" width="450" height="450"><figcaption>@mingauzx</figcaption></figure>
   </section>
   <section id="projetos">
-    <h2 data-text="projects">Projetos</h2>
+    <div class="section-heading"><h2 data-text="projects">Projetos</h2><p data-text="workIntro">Sites publicados e ferramentas que desenvolvi para clientes, escolas e comunidades no Discord.</p></div>
     <div class="projects">
     <article class="project cgex">
       <div class="project-art"><div class="demo"><div class="demo-top"><strong>CGEx</strong><small data-text="demoLabel">Demonstração · dados fictícios</small></div><div class="demo-grid"><div class="demo-weeks"><strong data-text="demoWeeks">Semanas</strong><button type="button" aria-pressed="true" data-week="0">16–22/11</button><button type="button" aria-pressed="false" data-week="1">09–15/11</button><button type="button" aria-pressed="false" data-week="2">02–08/11</button></div><div><strong data-text="demoMetrics">Atendimentos na semana</strong><output class="demo-total" aria-live="polite">35</output><div class="demo-bars" aria-hidden="true"><i style="--height:38%"></i><i style="--height:53%"></i><i style="--height:71%"></i><i style="--height:62%"></i><i style="--height:88%"></i><i style="--height:74%"></i><i style="--height:55%"></i></div></div></div><div class="demo-tickets"><strong data-text="demoTickets">Tickets recentes</strong><small data-text="demoOne">#102 · Verificação · Aberto</small><small data-text="demoTwo">#101 · Atendimento · Encerrado</small></div></div></div>
       <div class="project-copy">
         <span class="category" data-text="dashboard">Bot e painel web</span>
         <h3>CGEx</h3>
-        <p data-text="cgex">Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.</p>
+        <div class="project-role"><strong data-text="roleLabel">Minha contribuição</strong><p data-text="cgexRole">Implementei a verificação de membros no Discord e reuni tickets, histórico e métricas semanais em um painel.</p></div>
         <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Discord.js</li><li>PostgreSQL</li><li>SQL</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cgex-control-center-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <span class="source-private" data-text="privateSource">Código privado</span>
-          <details class="project-details">
-            <summary><span data-text="projectDetails">Detalhes</span></summary>
-            <div class="details-copy">
-              <strong data-text="cgexDetailTitle">Atendimento e operação</strong>
-              <p data-text="cgexDetailCopy">O painel reúne tickets, histórico de atendimentos e métricas por semana. O bot cuida da verificação de membros no Discord.</p>
-            </div>
-          </details>
+          
         </div>
       </div>
     </article>
@@ -195,18 +207,12 @@ main .contact{background:#efefeb radial-gradient(circle,#10101020 1px,transparen
       <div class="project-copy">
         <span class="category" data-text="client">Site para cliente</span>
         <h3>Estação Revalida</h3>
-        <p data-text="revalida">Desenvolvi o site da Estação Revalida e ajustei sua identificação na busca do Google.</p>
+        <div class="project-role"><strong data-text="roleLabel">Minha contribuição</strong><p data-text="revalidaRole">Estruturei a página da mentoria e configurei os metadados e os dados estruturados da marca para a busca.</p></div>
         <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="https://github.com/mingauzx/estacao-revalida" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
-          <details class="project-details">
-            <summary><span data-text="projectDetails">Detalhes</span></summary>
-            <div class="details-copy">
-              <strong data-text="revalidaDetailTitle">Presença no Google</strong>
-              <p data-text="revalidaDetailCopy">Ajustes no nome do site nos metadados e nos dados estruturados para identificar a marca Estação Revalida.</p>
-            </div>
-          </details>
+          
         </div>
       </div>
     </article>
@@ -215,21 +221,21 @@ main .contact{background:#efefeb radial-gradient(circle,#10101020 1px,transparen
       <div class="project-copy">
         <span class="category" data-text="school">Site escolar</span>
         <h3>CEMA</h3>
-        <p data-text="cema">Desenvolvi o site institucional da escola CEMA.</p>
+        <div class="project-role"><strong data-text="roleLabel">Minha contribuição</strong><p data-text="cemaRole">Organizei a apresentação da escola e das etapas de ensino. As chamadas de matrícula levam direto para o WhatsApp da escola.</p></div>
         <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>JSON-LD</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cema-eight.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="https://github.com/mingauzx/cema" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
-          <details class="project-details">
-            <summary><span data-text="projectDetails">Detalhes</span></summary>
-            <div class="details-copy">
-              <strong data-text="cemaDetailTitle">Projeto escolar</strong>
-              <p data-text="cemaDetailCopy">O CEMA é o site da escola. Dá pra navegar pelo projeto no link ao lado.</p>
-            </div>
-          </details>
+          
         </div>
       </div>
     </article>
+    </div>
+  </section>
+  <section id="sobre" aria-labelledby="about-title">
+    <div class="about-card">
+      <div><h2 id="about-title" data-text="aboutTitle">Um pouco sobre mim</h2><p data-text="aboutBody">Sou estudante de Técnico em Informática no IFMS, Campus Ponta Porã. Trabalho com sites institucionais, automações para Discord e painéis que ajudam equipes a acompanhar o trabalho do dia a dia.</p></div>
+      <div class="about-focus"><h3 data-text="focusTitle">O que desenvolvo</h3><ul><li data-text="webFocus">Sites institucionais e páginas para clientes</li><li data-text="botFocus">Bots, tickets e verificação no Discord</li><li data-text="dashFocus">Painéis de atendimento e métricas</li></ul></div>
     </div>
   </section>
   <section id="tecnologias">
@@ -253,50 +259,58 @@ main .contact{background:#efefeb radial-gradient(circle,#10101020 1px,transparen
   <section id="contato" class="contact">
     <h2 data-text="contactTitle">Bora conversar?</h2>
     <p data-text="contactCopy">Tem um projeto em mente? Me chama.</p>
-    <div class="actions"><a class="button primary" href="https://wa.me/5567992465983">WhatsApp <span aria-hidden="true">↗</span></a><a class="button" href="https://www.instagram.com/mingauzx/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div>
+    <div class="actions"><a class="button primary" href="https://wa.me/5567992465983"><span data-text="chatAction">Falar pelo WhatsApp</span> <span aria-hidden="true">↗</span></a><a class="button" href="https://www.instagram.com/mingauzx/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div>
   </section>
 </main>
 <footer><span>Miguel</span><a href="https://github.com/mingauzx">GitHub</a></footer>
 <script>
   const translations = {
     'pt-BR': {
+      about: "Sobre mim",
+      aboutTitle: "Um pouco sobre mim",
+      aboutBody: "Sou estudante de Técnico em Informática no IFMS, Campus Ponta Porã. Trabalho com sites institucionais, automações para Discord e painéis que ajudam equipes a acompanhar o trabalho do dia a dia.",
+      focusTitle: "O que desenvolvo",
+      webFocus: "Sites institucionais e páginas para clientes",
+      botFocus: "Bots, tickets e verificação no Discord",
+      dashFocus: "Painéis de atendimento e métricas",
+      workIntro: "Sites publicados e ferramentas que desenvolvi para clientes, escolas e comunidades no Discord.",
+      chatAction: "Falar pelo WhatsApp",
+      roleLabel: "Minha contribuição",
+      cgexRole: "Implementei a verificação de membros no Discord e reuni tickets, histórico e métricas semanais em um painel.",
+      revalidaRole: "Estruturei a página da mentoria e configurei os metadados e os dados estruturados da marca para a busca.",
+      cemaRole: "Organizei a apresentação da escola e das etapas de ensino. As chamadas de matrícula levam direto para o WhatsApp da escola.",
       title: 'Miguel — Portfólio', language: 'Idioma',
       projects: 'Projetos', skills: 'Tecnologias', contact: 'Contato',
       intro: 'Sou Miguel.', introLabel: 'Desenvolvedor web · Ponta Porã, MS',
       bio: 'Desenvolvo sites, bots para Discord e painéis web. Estudo Técnico em Informática no IFMS, Campus Ponta Porã.',
-      seeProjects: 'Ver projetos', visit: 'Abrir projeto', projectDetails: 'Detalhes',
+      seeProjects: 'Ver projetos', visit: 'Abrir projeto',
       sourceCode: 'Código-fonte', privateSource: 'Código privado',
-      revalidaDetailTitle: 'Presença no Google',
-      revalidaDetailCopy: 'Ajustes no nome do site nos metadados e nos dados estruturados para identificar a marca Estação Revalida.',
-      cgexDetailTitle: 'Atendimento e operação',
-      cgexDetailCopy: 'O painel reúne tickets, histórico de atendimentos e métricas por semana. O bot cuida da verificação de membros no Discord.',
-      cemaDetailTitle: 'Projeto escolar',
-      cemaDetailCopy: 'O CEMA é o site da escola. Dá pra navegar pelo projeto no link ao lado.',
       demoLabel: 'Demonstração · dados fictícios', demoWeeks: 'Semanas', demoMetrics: 'Atendimentos na semana', demoTickets: 'Tickets recentes', demoOne: '#102 · Verificação · Aberto', demoTwo: '#101 · Atendimento · Encerrado',
       client: 'Site para cliente', dashboard: 'Bot e painel web', school: 'Site escolar',
-      cema: 'Desenvolvi o site institucional da escola CEMA.',
-      revalida: 'Desenvolvi o site da Estação Revalida e ajustei sua identificação na busca do Google.',
-      cgex: 'Bot para Discord e painel web com tickets, verificação de membros e métricas semanais.',
       contactTitle: 'Bora conversar?', contactCopy: 'Tem um projeto em mente? Me chama.'
     },
     en: {
+      about: "About me",
+      aboutTitle: "A little about me",
+      aboutBody: "I study IT at IFMS, Ponta Porã Campus. I build institutional websites, Discord automations, and dashboards that help teams keep track of their day-to-day work.",
+      focusTitle: "What I build",
+      webFocus: "Institutional and client websites",
+      botFocus: "Discord bots, tickets, and member verification",
+      dashFocus: "Support and analytics dashboards",
+      workIntro: "Live websites and tools I built for clients, schools, and Discord communities.",
+      chatAction: "Message me on WhatsApp",
+      roleLabel: "My contribution",
+      cgexRole: "I implemented Discord member verification and brought tickets, support history, and weekly metrics into one dashboard.",
+      revalidaRole: "I built the mentoring page and configured brand metadata and structured data for search.",
+      cemaRole: "I organized the school and education program pages. Enrollment links open the school’s WhatsApp directly.",
       title: 'Miguel — Portfolio', language: 'Language',
       projects: 'Projects', skills: 'Technologies', contact: 'Contact',
       intro: 'I’m Miguel.', introLabel: 'Web developer · Ponta Porã, Brazil',
       bio: 'I build websites, Discord bots, and web dashboards. I’m pursuing a technical diploma in IT at IFMS, Ponta Porã Campus.',
-      seeProjects: 'View projects', visit: 'Open project', projectDetails: 'Details',
+      seeProjects: 'View projects', visit: 'Open project',
       sourceCode: 'Source code', privateSource: 'Private repository',
-      revalidaDetailTitle: 'Google search presence',
-      revalidaDetailCopy: 'Updated the site name in its metadata and structured data to identify the Estação Revalida brand.',
-      cgexDetailTitle: 'Support and operations',
-      cgexDetailCopy: 'The dashboard brings together tickets, support history, and weekly metrics. The bot verifies Discord members.',
-      cemaDetailTitle: 'School project',
-      cemaDetailCopy: 'CEMA is the school website. Follow the project link to explore it.',
       demoLabel: 'Demo · sample data', demoWeeks: 'Weeks', demoMetrics: 'Weekly support activity', demoTickets: 'Recent tickets', demoOne: '#102 · Verification · Open', demoTwo: '#101 · Support · Closed',
       client: 'Client website', dashboard: 'Bot and web dashboard', school: 'School website',
-      cema: 'A website built for CEMA school.',
-      revalida: 'I built the Estação Revalida website and updated how the brand is identified in Google Search.',
-      cgex: 'A Discord bot and web dashboard with tickets, member verification, and weekly metrics.',
       contactTitle: 'Let’s talk', contactCopy: 'Have a project in mind? Get in touch.'
     }
   };

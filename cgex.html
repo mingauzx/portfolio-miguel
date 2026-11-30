@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Conheça o fluxo de atendimento do bot e do painel da CGEx, projeto de Miguel.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/220235344?v=4&amp;s=64">
+<title>CGEx — Portfólio de Miguel</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1080px,calc(100% - 36px));background:#101010;color:#f8f6f1;font:1rem/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+header,footer{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 0}
+header{border-bottom:1px solid #444}
+footer{border-top:1px solid #444;margin-top:44px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(3.8rem,12vw,8.5rem)/1 Georgia,serif;letter-spacing:-.08em}
+h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.15}
+.intro{padding:clamp(36px,8vw,90px) 0 30px}
+.intro p{max-width:62ch;margin-top:16px;color:#c8c6c0}
+.label,.status{font-size:.78rem;color:#f7b4b9}
+.flow{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;margin:16px 0}
+.flow li{counter-increment:step;display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid #46423f;border-radius:17px;background:#1a1918}
+.flow li::before{content:"0" counter(step);font:700 1rem monospace;color:#f7b4b9}
+.flow p{color:#c8c6c0}
+.sample{margin-top:auto;padding:12px 14px;border-left:2px solid #c9757d;background:#282323;display:grid;gap:4px}
+button{padding:7px 11px;border:1px solid #666;border-radius:20px;background:#212121;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#f8f6f1;color:#101010}
+:focus-visible{outline:2px solid #f7b4b9;outline-offset:4px}
+@media(max-width:750px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="./#projetos" data-en="← Back to projects">← Voltar aos projetos</a><div><button type="button" lang="pt-BR" aria-pressed="true">PT-BR</button> <button type="button" lang="en" aria-pressed="false">EN</button></div></header>
+<main>
+<div class="intro">
+  <span class="label" data-en="Discord bot and web dashboard">Bot para Discord e painel web</span>
+  <h1>CGEx</h1>
+  <p data-en="I implemented member verification and brought tickets, support history, and weekly metrics into one dashboard. This example follows a ticket from Discord to the dashboard.">Implementei a verificação de membros e reuni tickets, histórico e métricas semanais em um painel. O exemplo abaixo acompanha um ticket do Discord até o painel.</p>
+</div>
+<section aria-labelledby="flow-title">
+  <h2 id="flow-title" data-en="A ticket from start to finish">Um atendimento do início ao fim</h2>
+  <p class="label" data-en="Demo with sample data">Demonstração com dados fictícios</p>
+  <ol class="flow">
+    <li><h2 data-en="Opened in Discord">Abertura no Discord</h2><p data-en="A member opens a ticket in the support panel. The bot creates a channel for the request.">O membro abre um ticket no painel de atendimento. O bot cria um canal para a solicitação.</p><div class="sample"><strong>#1042 · #ticket-1042</strong><span class="status" data-en="Open">Aberto</span></div></li>
+    <li><h2 data-en="Handled by the team">Atendimento pela equipe</h2><p data-en="The team reviews the request in Discord. The dashboard brings active tickets together so the team can follow their progress.">A equipe analisa o pedido no Discord. O painel reúne os tickets para que a equipe acompanhe o andamento.</p><div class="sample"><strong>#1042</strong><span class="status" data-en="In progress">Em atendimento</span></div></li>
+    <li><h2 data-en="Closed and recorded">Encerramento e histórico</h2><p data-en="The closed ticket appears in the support history with the reason for closing it. Weekly metrics summarize support activity.">O ticket encerrado aparece no histórico com o motivo do fechamento. As métricas semanais resumem os atendimentos.</p><div class="sample"><strong>#1042</strong><span class="status" data-en="Closed · Request resolved">Encerrado · Solicitação resolvida</span></div></li>
+  </ol>
+</section>
+</main>
+<footer><span>Miguel</span><a href="https://cgex-control-center-production.up.railway.app/" data-en="Open the CGEx dashboard ↗">Abrir o painel da CGEx ↗</a></footer>
+<script>
+const labels = Array.from(document.querySelectorAll('[data-en]'), element => [element, element.textContent]);
+const buttons = document.querySelectorAll('header button');
+const key = 'portfolio-miguel-language';
+function setLanguage(language) {
+  document.documentElement.lang = language;
+  document.title = language === 'en' ? 'CGEx — Miguel’s Portfolio' : 'CGEx — Portfólio de Miguel';
+  for (const [element, original] of labels) element.textContent = language === 'en' ? element.dataset.en : original;
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.lang === language));
+}
+try { setLanguage(localStorage.getItem(key) === 'en' ? 'en' : 'pt-BR'); } catch {}
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    setLanguage(button.lang);
+    try { localStorage.setItem(key, button.lang); } catch {}
+  });
+}
+</script>
+</body>
+</html>

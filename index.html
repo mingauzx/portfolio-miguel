@@ -184,12 +184,24 @@ article[id]{scroll-margin-top:115px}
 .apple-lab label,.lab-results>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .apple-lab input{width:100%;accent-color:#31563c;min-height:36px;cursor:pointer}
 .apple-lab label,.lab-results{font-size:.86rem}.lab-results{border-top:1px solid #82997e;padding-top:10px;display:grid;gap:4px}
-.learning{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.learning article{padding:clamp(20px,4vw,36px);border:1px solid #4d4a45;border-radius:18px;background:#20201f}
-.learning h3{font:500 2rem Georgia,serif;margin:12px 0}.project-tech li{display:inline-flex;align-items:center;gap:6px}.project-tech img{width:16px;height:16px}
+.learning{display:flex;flex-wrap:wrap;gap:12px}
+.learning article{display:flex;align-items:center;gap:12px;padding:13px 19px;border:1px solid #504e48;border-radius:14px;background:linear-gradient(135deg,#292824,#1b1b1a)}
+.learning h3{margin:0;line-height:1.4;font-family:inherit;font-weight:500;font-size:1.12rem}
+.learning img{width:26px;height:26px}
+.project-tech li{display:inline-flex;align-items:center;gap:6px}.project-tech img{width:16px;height:16px}
 .cema .preview.phone{position:relative;inset:auto;width:min(145px,70%);aspect-ratio:390/760;justify-self:center}
 .about-focus .project-link{margin-top:16px}
-@media(max-width:700px){.project.chemistry,.learning{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.project.chemistry{grid-template-columns:minmax(0,1fr)}}
+
+.desktop-device{min-width:0;border:1px solid #67665f;border-radius:12px;overflow:hidden;background:#242422;box-shadow:0 14px 28px #0006}
+.device-toolbar{display:flex;align-items:center;gap:22px;padding:7px 12px;color:#cdcac1;font:10px/1.2 monospace}
+.device-toolbar i{width:5px;height:5px;border-radius:50%;background:#92918a;box-shadow:8px 0 #76756f,16px 0 #62615c;margin-right:5px}
+.desktop-device .preview{border:0;border-radius:0;box-shadow:none}
+.cema .preview.phone{width:clamp(124px,30vw,158px);border:5px solid #171717;border-radius:22px;box-shadow:0 0 0 1px #77766e,0 12px 25px #0006}
+.preview.phone::after{content:"";position:absolute;inset:4px auto auto 50%;translate:-50% 0;width:27%;height:5px;border-radius:5px;background:#171717;pointer-events:none}
+.preview iframe{transform:scale(var(--preview-scale,1))}
+@media(max-width:700px){.revalida .project-art,.cema .project-art{padding:22px}.project-actions .project-link{min-height:44px}}
+@media(hover:hover){.project:hover iframe{translate:none}}
 </style>
 </head>
 <body class="wrap">
@@ -246,7 +258,7 @@ article[id]{scroll-margin-top:115px}
 <div class="project-copy"><span class="category" data-text="lab">Projeto escolar interativo</span><h3>Química em Movimento</h3><p data-text="chemRole">Neste trabalho de química em equipe, levamos a cinética para a tela. Experimente dividir uma maçã representada por um cubo de 2 cm de lado e acompanhe a área que fica em contato com o ar.</p><ul class="project-tech"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy">HTML</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy">CSS</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy">JavaScript</li></ul>
 <div class="project-actions"><a class="project-link" href="https://quimica-trabalho-neon.vercel.app/#oficina-maca" target="_blank" rel="noopener"><span data-text="openLab">Explorar a oficina</span> ↗</a><a class="project-link source-link" href="https://github.com/mingauzx/quimica-trabalho" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span> ↗</a></div></div></article>
 <article class="project revalida" id="projeto-revalida">
-      <div class="project-art" aria-hidden="true"><div class="preview"><iframe title="Estação Revalida" src="https://estacao-revalida.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
+      <div class="project-art" aria-hidden="true"><div class="desktop-device"><div class="device-toolbar" aria-hidden="true"><i></i><span>estacao-revalida.vercel.app</span></div><div class="preview"><iframe title="Estação Revalida" src="https://estacao-revalida.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div></div>
       <div class="project-copy">
         <span class="category" data-text="client">Site para cliente</span>
         <h3>Estação Revalida</h3>
@@ -297,7 +309,7 @@ article[id]{scroll-margin-top:115px}
       <div class="about-focus"><h3 data-text="focusTitle">Uma mudança que veio do uso</h3><p data-text="story">No painel da CGEx, o gráfico ocupava tanto espaço que atrapalhava a consulta. Deixei as semanas numa lista lateral e fiz o gráfico mostrar só o período escolhido. Dá para testar essa mudança aqui no portfólio.</p><a class="project-link" href="#projeto-cgex"><span data-text="tryWeek">Testar o painel</span> ↗</a></div>
     </div>
   </section>
-  <section id="tecnologias"><h2 data-text="studyTitle">O que estou estudando</h2><div class="learning"><article><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" title="React Native" width="23" height="23" loading="lazy"><h3>React Native</h3><p data-text="nativeStudy">No app de contatos, estou praticando como abrir o formulário, cadastrar alguém e atualizar a lista na tela.</p></article><article><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" title="Java" width="23" height="23" loading="lazy"><h3>Java</h3><p data-text="javaStudy">Estou usando um cálculo de folha de pagamento para entender herança: gerente recebe bônus e vendedor recebe comissão.</p></article></div></section>
+  <section id="tecnologias"><h2 data-text="studyTitle">Estou me aprofundando em</h2><div class="learning"><article><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" title="React Native" width="23" height="23" loading="lazy"><h3>React Native</h3></article><article><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" title="Java" width="23" height="23" loading="lazy"><h3>Java</h3></article></div></section>
   <section id="contato" class="contact">
     <h2 data-text="contactTitle">Bora conversar?</h2>
     <p data-text="contactCopy">Tem um projeto em mente? Me chama.</p>
@@ -367,8 +379,8 @@ article[id]{scroll-margin-top:115px}
     }
   };
 
-  Object.assign(translations['pt-BR'], {"skills":"Estudos","studyTitle":"O que estou estudando","nativeStudy":"No app de contatos, estou praticando como abrir o formulário, cadastrar alguém e atualizar a lista na tela.","javaStudy":"Estou usando um cálculo de folha de pagamento para entender herança: gerente recebe bônus e vendedor recebe comissão.","aboutBody":"Sou o Miguel, estudante de Técnico em Informática no IFMS de Ponta Porã. Gosto da parte em que alguém usa o que fiz e me conta o que ficou estranho.","focusTitle":"Uma mudança que veio do uso","story":"No painel da CGEx, o gráfico ocupava tanto espaço que atrapalhava a consulta. Deixei as semanas numa lista lateral e fiz o gráfico mostrar só o período escolhido. Dá para testar essa mudança aqui no portfólio.","tryWeek":"Testar o painel","lab":"Projeto escolar interativo","appleTitle":"Oficina da maçã","cuts":"Divisões por lado","area":"Área exposta","pieces":"Pedaços","chemRole":"Neste trabalho de química em equipe, levamos a cinética para a tela. Experimente dividir uma maçã representada por um cubo de 2 cm de lado e acompanhe a área que fica em contato com o ar.","openLab":"Explorar a oficina"});
-  Object.assign(translations.en, {"skills":"Studies","studyTitle":"What I’m studying","nativeStudy":"I’m building a contacts app to practice opening a form, adding a person and updating the list on screen.","javaStudy":"I’m exploring inheritance through payroll: managers earn a bonus and salespeople earn a commission.","aboutBody":"I’m Miguel, an IT student at IFMS in Ponta Porã. My favorite part is watching someone use something I built and hearing what feels awkward.","focusTitle":"A change that came from use","story":"On the CGEx dashboard, the chart took up so much space that looking up a week was awkward. I moved the weeks into a sidebar and made the chart show the selected period. You can try that change here.","tryWeek":"Try the dashboard","lab":"Interactive school project","appleTitle":"Apple workshop","cuts":"Divisions per side","area":"Exposed area","pieces":"Pieces","chemRole":"For our group chemistry project, we brought kinetics to the screen. Divide an apple modeled as a cube with 2 cm sides and see how much surface touches the air.","openLab":"Explore the workshop"});
+  Object.assign(translations['pt-BR'], {"skills":"Estudos","studyTitle":"Estou me aprofundando em","aboutBody":"Sou o Miguel, estudante de Técnico em Informática no IFMS de Ponta Porã. Gosto da parte em que alguém usa o que fiz e me conta o que ficou estranho.","focusTitle":"Uma mudança que veio do uso","story":"No painel da CGEx, o gráfico ocupava tanto espaço que atrapalhava a consulta. Deixei as semanas numa lista lateral e fiz o gráfico mostrar só o período escolhido. Dá para testar essa mudança aqui no portfólio.","tryWeek":"Testar o painel","lab":"Projeto escolar interativo","appleTitle":"Oficina da maçã","cuts":"Divisões por lado","area":"Área exposta","pieces":"Pedaços","chemRole":"Neste trabalho de química em equipe, levamos a cinética para a tela. Experimente dividir uma maçã representada por um cubo de 2 cm de lado e acompanhe a área que fica em contato com o ar.","openLab":"Explorar a oficina"});
+  Object.assign(translations.en, {"skills":"Studies","studyTitle":"I’m going deeper into","aboutBody":"I’m Miguel, an IT student at IFMS in Ponta Porã. My favorite part is watching someone use something I built and hearing what feels awkward.","focusTitle":"A change that came from use","story":"On the CGEx dashboard, the chart took up so much space that looking up a week was awkward. I moved the weeks into a sidebar and made the chart show the selected period. You can try that change here.","tryWeek":"Try the dashboard","lab":"Interactive school project","appleTitle":"Apple workshop","cuts":"Divisions per side","area":"Exposed area","pieces":"Pieces","chemRole":"For our group chemistry project, we brought kinetics to the screen. Divide an apple modeled as a cube with 2 cm sides and see how much surface touches the air.","openLab":"Explore the workshop"});
 
   const slider = document.getElementById('apple-cuts');
   function drawApple() {
@@ -461,6 +473,18 @@ article[id]{scroll-margin-top:115px}
 
   weekButtons.forEach(button => button.addEventListener('click', () => showWeek(Number(button.dataset.week))));
   showWeek(0);
+
+  // Match each embedded viewport to its frame, including after a phone rotation.
+  const previewObserver = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const frame = entry.target;
+      const viewport = frame.querySelector('iframe');
+      frame.style.setProperty('--preview-scale', entry.contentRect.width / viewport.offsetWidth);
+    }
+  });
+  for (const frame of document.querySelectorAll('.preview')) {
+    if (frame.querySelector('iframe')) previewObserver.observe(frame);
+  }
 
   const sectionLinks = document.querySelectorAll('header nav a');
   const sections = Array.from(sectionLinks, link => document.getElementById(link.hash.slice(1)));

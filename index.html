@@ -176,6 +176,20 @@ article[id]{scroll-margin-top:115px}
 @media(max-width:700px){.project.eb-card{grid-template-columns:1fr}}
 
  .eb-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+
+.project.chemistry{display:grid;grid-column:1/-1;grid-template-columns:1fr 1.2fr}
+.apple-lab{color:#21392c;background:radial-gradient(ellipse at 50% 30%,#eff0cf,#b8ccb0);padding:clamp(20px,4vw,42px);display:grid;align-content:center}
+.apple-lab h4{font:500 clamp(1.7rem,3vw,2.4rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0}
+.apple-lab svg{width:100%;height:172px}
+.apple-lab label,.lab-results>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.apple-lab input{width:100%;accent-color:#31563c;min-height:36px;cursor:pointer}
+.apple-lab label,.lab-results{font-size:.86rem}.lab-results{border-top:1px solid #82997e;padding-top:10px;display:grid;gap:4px}
+.learning{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.learning article{padding:clamp(20px,4vw,36px);border:1px solid #4d4a45;border-radius:18px;background:#20201f}
+.learning h3{font:500 2rem Georgia,serif;margin:12px 0}.project-tech li{display:inline-flex;align-items:center;gap:6px}.project-tech img{width:16px;height:16px}
+.cema .preview.phone{position:relative;inset:auto;width:min(145px,70%);aspect-ratio:390/760;justify-self:center}
+.about-focus .project-link{margin-top:16px}
+@media(max-width:700px){.project.chemistry,.learning{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="wrap">
@@ -185,7 +199,7 @@ article[id]{scroll-margin-top:115px}
     <a href="#projetos" data-text="projects">Projetos</a>
     <a href="#em-desenvolvimento" data-text="wip">Em desenvolvimento</a>
     <a href="#sobre" data-text="about">Sobre mim</a>
-    <a href="#tecnologias" data-text="skills">Tecnologias</a>
+    <a href="#tecnologias" data-text="skills">Estudos</a>
     <a href="#contato" data-text="contact">Contato</a>
   </nav>
   <div class="languages" role="group" aria-label="Idioma">
@@ -215,7 +229,7 @@ article[id]{scroll-margin-top:115px}
         <span class="category" data-text="dashboard">Bot e painel web</span>
         <h3>CGEx</h3>
         <div class="project-role"><strong data-text="roleLabel">Minha contribuição</strong><p data-text="cgexRole">Implementei a verificação de membros no Discord e reuni tickets, histórico e métricas semanais em um painel.</p></div>
-        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Discord.js</li><li>PostgreSQL</li><li>SQL</li></ul>
+        <ul class="project-tech"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy">HTML</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy">CSS</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy">JavaScript</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" title="Node.js" width="23" height="23" loading="lazy">Node.js</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" title="Express" width="23" height="23" loading="lazy">Express</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/discordjs/discordjs-original.svg" alt="" title="Discord.js" width="23" height="23" loading="lazy">Discord.js</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" title="PostgreSQL" width="23" height="23" loading="lazy">PostgreSQL</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" title="SQL" width="23" height="23" loading="lazy">SQL</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cgex-control-center-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="./cgex.html"><span data-text="caseStudy">Ver estudo de caso</span><span aria-hidden="true">↗</span></a>
@@ -224,13 +238,20 @@ article[id]{scroll-margin-top:115px}
         </div>
       </div>
     </article>
-        <article class="project revalida" id="projeto-revalida">
+        <article class="project chemistry" id="projeto-quimica">
+<div class="apple-lab"><h4 data-text="appleTitle">Oficina da maçã</h4><svg id="apple-model" viewBox="0 0 230 180" aria-hidden="true"></svg>
+<label for="apple-cuts"><span data-text="cuts">Divisões por lado</span> <output id="cut-count" for="apple-cuts">2</output></label>
+<input id="apple-cuts" type="range" min="1" max="4" value="2" step="1">
+<div class="lab-results" aria-live="polite"><div><span data-text="pieces">Pedaços</span><strong id="pieces">8</strong></div><div><span data-text="area">Área exposta</span><strong id="surface">48 cm²</strong></div></div></div>
+<div class="project-copy"><span class="category" data-text="lab">Projeto escolar interativo</span><h3>Química em Movimento</h3><p data-text="chemRole">Neste trabalho de química em equipe, levamos a cinética para a tela. Experimente dividir uma maçã representada por um cubo de 2 cm de lado e acompanhe a área que fica em contato com o ar.</p><ul class="project-tech"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy">HTML</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy">CSS</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy">JavaScript</li></ul>
+<div class="project-actions"><a class="project-link" href="https://quimica-trabalho-neon.vercel.app/#oficina-maca" target="_blank" rel="noopener"><span data-text="openLab">Explorar a oficina</span> ↗</a><a class="project-link source-link" href="https://github.com/mingauzx/quimica-trabalho" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span> ↗</a></div></div></article>
+<article class="project revalida" id="projeto-revalida">
       <div class="project-art" aria-hidden="true"><div class="preview"><iframe title="Estação Revalida" src="https://estacao-revalida.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
       <div class="project-copy">
         <span class="category" data-text="client">Site para cliente</span>
         <h3>Estação Revalida</h3>
         <div class="project-role"><strong data-text="roleLabel">Minha contribuição</strong><p data-text="revalidaRole">Estruturei a página da mentoria e configurei os metadados e os dados estruturados da marca para a busca.</p></div>
-        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <ul class="project-tech"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy">HTML</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy">CSS</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy">JavaScript</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="https://github.com/mingauzx/estacao-revalida" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
@@ -239,12 +260,12 @@ article[id]{scroll-margin-top:115px}
       </div>
     </article>
 <article class="project cema" id="projeto-cema">
-      <div class="project-art" aria-hidden="true"><div class="preview"><iframe title="CEMA no desktop" src="https://cema-eight.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div><div class="preview phone"><iframe title="CEMA no celular" src="https://cema-eight.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
+      <div class="project-art" aria-hidden="true"><div class="preview phone"><iframe title="CEMA no celular" src="https://cema-eight.vercel.app/" tabindex="-1" inert sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div></div>
       <div class="project-copy">
         <span class="category" data-text="school">Site escolar</span>
         <h3>CEMA</h3>
         <div class="project-role"><strong data-text="roleLabel">Minha contribuição</strong><p data-text="cemaRole">Organizei a apresentação da escola e das etapas de ensino. As chamadas de matrícula levam direto para o WhatsApp da escola.</p></div>
-        <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>JSON-LD</li></ul>
+        <ul class="project-tech"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy">HTML</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy">CSS</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy">JavaScript</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/json/json-original.svg" alt="" title="JSON-LD" width="23" height="23" loading="lazy">JSON-LD</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://cema-eight.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="https://github.com/mingauzx/cema" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
@@ -262,7 +283,7 @@ article[id]{scroll-margin-top:115px}
       </div>
       <div class="project-copy">
         <h3>EB do Alpha</h3>
-        <p data-text="ebDescription">Plataforma da comunidade do EB do Alpha no Roblox. Reúne perfil militar, hierarquias, acompanhamento de CDP e ferramentas de promoção.</p>
+        <p data-text="ebDescription">Plataforma da comunidade do EB do Alpha no Roblox. Reúne perfil militar, hierarquias, acompanhamento de CDP e ferramentas de promoção.</p><ul class="project-tech"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" alt="" title="Vue" width="23" height="23" loading="lazy">Vue</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy">JavaScript</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" title="Node.js" width="23" height="23" loading="lazy">Node.js</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" title="Express" width="23" height="23" loading="lazy">Express</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" title="PostgreSQL" width="23" height="23" loading="lazy">PostgreSQL</li></ul>
         <div class="project-actions">
           <a class="project-link" href="https://eb-do-alpha-production.up.railway.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <span class="source-private" data-text="privateSource">Código privado</span>
@@ -272,20 +293,11 @@ article[id]{scroll-margin-top:115px}
   </section>
   <section id="sobre" aria-labelledby="about-title">
     <div class="about-card">
-      <div><h2 id="about-title" data-text="aboutTitle">Um pouco sobre mim</h2><p data-text="aboutBody">Sou estudante de Técnico em Informática no IFMS, Campus Ponta Porã. Trabalho com sites institucionais, automações para Discord e painéis que ajudam equipes a acompanhar o trabalho do dia a dia.</p></div>
-      <div class="about-focus"><h3 data-text="focusTitle">O que desenvolvo</h3><ul><li data-text="webFocus">Sites institucionais e páginas para clientes</li><li data-text="botFocus">Bots, tickets e verificação no Discord</li><li data-text="dashFocus">Painéis de atendimento e métricas</li></ul></div>
+      <div><h2 id="about-title" data-text="aboutTitle">Um pouco sobre mim</h2><p data-text="aboutBody">Sou o Miguel, estudante de Técnico em Informática no IFMS de Ponta Porã. Gosto da parte em que alguém usa o que fiz e me conta o que ficou estranho.</p></div>
+      <div class="about-focus"><h3 data-text="focusTitle">Uma mudança que veio do uso</h3><p data-text="story">No painel da CGEx, o gráfico ocupava tanto espaço que atrapalhava a consulta. Deixei as semanas numa lista lateral e fiz o gráfico mostrar só o período escolhido. Dá para testar essa mudança aqui no portfólio.</p><a class="project-link" href="#projeto-cgex"><span data-text="tryWeek">Testar o painel</span> ↗</a></div>
     </div>
   </section>
-  <section id="tecnologias">
-    <h2 data-text="skills">Tecnologias</h2>
-    <ul class="tech-map">
-      <li><a href="#projeto-cgex">CGEx <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>HTML · CSS · JavaScript · Node.js · Express · Discord.js · PostgreSQL · SQL</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" title="Node.js" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" title="Express" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/discordjs/discordjs-original.svg" alt="" title="Discord.js" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" title="PostgreSQL" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" title="SQL" width="23" height="23" loading="lazy"></div></div></li>
-      <li><a href="#projeto-revalida">Estação Revalida <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>HTML · CSS · JavaScript</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"></div></div></li>
-      <li><a href="#projeto-cema">CEMA <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>HTML · CSS · JavaScript · JSON-LD</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" title="HTML" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" title="CSS" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/json/json-original.svg" alt="" title="JSON-LD" width="23" height="23" loading="lazy"></div></div></li>
-      <li><a href="#projeto-eb">EB do Alpha <span aria-hidden="true">↗</span></a><div class="tech-tools"><span>Vue · JavaScript · Node.js · Express · PostgreSQL</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" alt="" title="Vue" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" title="JavaScript" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" title="Node.js" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" title="Express" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" title="PostgreSQL" width="23" height="23" loading="lazy"></div></div></li>
-      <li><strong data-text="studyStack">Estudos e prática</strong><div class="tech-tools"><span>React · React Native · Java · Git</span><div class="tech-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" title="React" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" title="React Native" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" title="Java" width="23" height="23" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" title="Git" width="23" height="23" loading="lazy"></div></div></li>
-    </ul>
-  </section>
+  <section id="tecnologias"><h2 data-text="studyTitle">O que estou estudando</h2><div class="learning"><article><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" title="React Native" width="23" height="23" loading="lazy"><h3>React Native</h3><p data-text="nativeStudy">No app de contatos, estou praticando como abrir o formulário, cadastrar alguém e atualizar a lista na tela.</p></article><article><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" title="Java" width="23" height="23" loading="lazy"><h3>Java</h3><p data-text="javaStudy">Estou usando um cálculo de folha de pagamento para entender herança: gerente recebe bônus e vendedor recebe comissão.</p></article></div></section>
   <section id="contato" class="contact">
     <h2 data-text="contactTitle">Bora conversar?</h2>
     <p data-text="contactCopy">Tem um projeto em mente? Me chama.</p>
@@ -355,6 +367,37 @@ article[id]{scroll-margin-top:115px}
     }
   };
 
+  Object.assign(translations['pt-BR'], {"skills":"Estudos","studyTitle":"O que estou estudando","nativeStudy":"No app de contatos, estou praticando como abrir o formulário, cadastrar alguém e atualizar a lista na tela.","javaStudy":"Estou usando um cálculo de folha de pagamento para entender herança: gerente recebe bônus e vendedor recebe comissão.","aboutBody":"Sou o Miguel, estudante de Técnico em Informática no IFMS de Ponta Porã. Gosto da parte em que alguém usa o que fiz e me conta o que ficou estranho.","focusTitle":"Uma mudança que veio do uso","story":"No painel da CGEx, o gráfico ocupava tanto espaço que atrapalhava a consulta. Deixei as semanas numa lista lateral e fiz o gráfico mostrar só o período escolhido. Dá para testar essa mudança aqui no portfólio.","tryWeek":"Testar o painel","lab":"Projeto escolar interativo","appleTitle":"Oficina da maçã","cuts":"Divisões por lado","area":"Área exposta","pieces":"Pedaços","chemRole":"Neste trabalho de química em equipe, levamos a cinética para a tela. Experimente dividir uma maçã representada por um cubo de 2 cm de lado e acompanhe a área que fica em contato com o ar.","openLab":"Explorar a oficina"});
+  Object.assign(translations.en, {"skills":"Studies","studyTitle":"What I’m studying","nativeStudy":"I’m building a contacts app to practice opening a form, adding a person and updating the list on screen.","javaStudy":"I’m exploring inheritance through payroll: managers earn a bonus and salespeople earn a commission.","aboutBody":"I’m Miguel, an IT student at IFMS in Ponta Porã. My favorite part is watching someone use something I built and hearing what feels awkward.","focusTitle":"A change that came from use","story":"On the CGEx dashboard, the chart took up so much space that looking up a week was awkward. I moved the weeks into a sidebar and made the chart show the selected period. You can try that change here.","tryWeek":"Try the dashboard","lab":"Interactive school project","appleTitle":"Apple workshop","cuts":"Divisions per side","area":"Exposed area","pieces":"Pieces","chemRole":"For our group chemistry project, we brought kinetics to the screen. Divide an apple modeled as a cube with 2 cm sides and see how much surface touches the air.","openLab":"Explore the workshop"});
+
+  const slider = document.getElementById('apple-cuts');
+  function drawApple() {
+    const n = Number(slider.value);
+    const step = 75 / n;
+    const edge = step * (n === 1 ? 1 : .82);
+    const project = (x, y, z) => [115 + x - y, 125 + (x + y) * .32 - z].join(',');
+    const faces = [];
+    function face(points, fill) {
+      faces.push('<polygon points="' + points.join(' ') + '" fill="' + fill + '" stroke="#486444" stroke-width=".7" stroke-linejoin="round"/>');
+    }
+    for (let k = 0; k < n; k++) {
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          const x = i * step, y = j * step, z = k * step;
+          const point = (a,b,c) => project(x+a*edge,y+b*edge,z+c*edge);
+          face([point(0,1,0),point(1,1,0),point(1,1,1),point(0,1,1)], j === n-1 ? '#82a663' : '#dcdba3');
+          face([point(1,0,0),point(1,1,0),point(1,1,1),point(1,0,1)], i === n-1 ? '#557b47' : '#bbb982');
+          face([point(0,0,1),point(1,0,1),point(1,1,1),point(0,1,1)], k === n-1 ? '#adc58a' : '#eee5b5');
+        }
+      }
+    }
+    document.getElementById('apple-model').innerHTML = faces.join('');
+    document.getElementById('cut-count').value = n;
+    document.getElementById('pieces').textContent = n ** 3;
+    document.getElementById('surface').textContent = 24 * n + ' cm²';
+  }
+  slider.addEventListener('input', drawApple);
+  drawApple();
   const languageButtons = document.querySelectorAll('[data-language]');
   const translatedElements = document.querySelectorAll('[data-text]');
   const languageGroup = document.querySelector('.languages');

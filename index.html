@@ -202,6 +202,28 @@ article[id]{scroll-margin-top:115px}
 .preview iframe{transform:scale(var(--preview-scale,1))}
 @media(max-width:700px){.revalida .project-art,.cema .project-art{padding:22px}.project-actions .project-link{min-height:44px}}
 @media(hover:hover){.project:hover iframe{translate:none}}
+
+.hero h1{font-size:clamp(5.4rem,12vw,11.5rem);line-height:.94;margin-block:16px}
+.hero p{max-width:27ch}.portrait:hover img{filter:grayscale(1)}
+.embed-editor{width:100%;min-width:0;box-sizing:border-box;margin:12px auto 0;border:1px solid #625d63;border-radius:12px;background:#211f24;color:#f5f3f5;text-align:left}
+.embed-editor summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;font-weight:650;list-style:none}.embed-editor summary::-webkit-details-marker{display:none}
+.embed-editor summary b{font-size:1.15rem}.embed-editor[open] summary b{transform:rotate(45deg)}
+.embed-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:4px 16px 12px}
+.embed-fields label{display:grid;gap:5px;font-size:.8rem}.embed-fields input{box-sizing:border-box;min-width:0;height:40px;border-radius:6px;border:1px solid #66616a;color:#fff;background:#302e34;font:inherit;padding:6px 9px}.embed-fields input[type=color]{width:100%;padding:3px;cursor:pointer}
+.embed-message{margin:0 16px 16px;padding:12px;background:#313338;border-radius:7px}.embed-author{font-weight:650}.embed-author small{font:700 10px sans-serif;background:#535fcd;color:white;padding:2px 4px;border-radius:3px}
+.embed-card{min-width:0;margin-top:6px;border-left:4px solid #a497ed;border-radius:4px;padding:10px 12px;background:#27282d;display:grid;gap:4px;overflow-wrap:anywhere}
+.embed-card span{font-size:.8rem;color:#dbdbe2}.project-actions .hire-link{text-underline-offset:4px;text-decoration:underline}
+@media(max-width:700px){.hero{padding-block:30px;gap:26px}.hero h1{font-size:clamp(4.6rem,20vw,8rem)}.hero p{margin:12px 0 18px}.portrait{width:min(86%,355px);justify-self:center}}
+@media(prefers-reduced-motion:no-preference){.embed-editor[open] .embed-message{animation:embed-in .3s ease-out}.embed-editor summary b,.hero .primary span:last-child{transition:transform .2s}.hero .primary:hover span:last-child{transform:translateY(3px)}.demo-bars i{transition:height .35s ease-out}.portrait img{transition:transform .45s}.portrait:hover img{transform:scale(1.025)}}
+@keyframes embed-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.reading-track{position:absolute;bottom:-1px;inset-inline:0;height:2px;overflow:hidden;pointer-events:none}.reading-track i{display:block;height:100%;background:linear-gradient(90deg,#77736c,#f4f0df);transform:scaleX(var(--read,0));transform-origin:left}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 32% 56% at var(--light-x,68%) var(--light-y,47%),#f1ddae16,transparent)}
+.hero .intro-label{display:inline-flex;align-items:center;gap:9px}.hero .intro-label::before{content:"";width:24px;height:1px;background:currentColor}
+.hero h1{font-style:italic;letter-spacing:-.085em}.portrait figcaption{font-size:.9rem;letter-spacing:.04em}
+@media(prefers-reduced-motion:no-preference){.hero-copy.reveal{animation:none}.hero-copy>*{animation:cover-enter .65s both}.hero-copy h1{animation-delay:.06s}.hero-copy p{animation-delay:.13s}.hero-copy .actions{animation-delay:.19s}.portrait{animation:print-enter .85s backwards}.project-link span[aria-hidden]{transition:transform .2s}.project-link:hover span[aria-hidden]{transform:translate(2px,-2px)}}
+@keyframes cover-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes print-enter{from{opacity:0;transform:translateY(12px) rotate(-2deg)}to{opacity:1;transform:rotate(2deg)}}
 </style>
 </head>
 <body class="wrap">
@@ -218,15 +240,16 @@ article[id]{scroll-margin-top:115px}
     <button type="button" data-language="pt-BR" lang="pt-BR" aria-pressed="true">PT-BR</button>
     <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
   </div>
+<div class="reading-track" aria-hidden="true"><i></i></div>
 </header>
 <main>
   <section class="hero" aria-labelledby="intro">
     <div class="hero-copy reveal">
     <span class="intro-label" data-text="introLabel">Desenvolvedor web · Ponta Porã, MS</span>
-    <h1 id="intro" data-text="intro">Sou Miguel.</h1>
-    <p data-text="bio">Desenvolvo sites, bots para Discord e painéis web. Estudo Técnico em Informática no IFMS, Campus Ponta Porã.</p>
+    <h1 id="intro" data-text="intro">miguel.</h1>
+    <p data-text="bio">Crio sites, painéis e bots para comunidades.</p>
     <div class="actions">
-      <a class="button primary" href="#projetos"><span data-text="seeProjects">Ver projetos</span><span aria-hidden="true">↓</span></a>
+      <a class="button primary" href="#projetos"><span data-text="seeProjects">Explorar projetos</span><span aria-hidden="true">↓</span></a>
       <a class="button" href="https://github.com/mingauzx">GitHub</a>
     </div>
     </div>
@@ -236,7 +259,12 @@ article[id]{scroll-margin-top:115px}
     <div class="section-heading"><h2 data-text="projects">Projetos</h2><p data-text="workIntro">Sites publicados e ferramentas que desenvolvi para clientes, escolas e comunidades no Discord.</p></div>
     <div class="projects">
     <article class="project cgex" id="projeto-cgex">
-      <div class="project-art"><div class="demo"><div class="demo-top"><strong>CGEx</strong><small data-text="demoLabel">Demonstração · dados fictícios</small></div><div class="demo-grid"><div class="demo-weeks"><strong data-text="demoWeeks">Semanas</strong><button type="button" aria-pressed="true" data-week="0">16–22/11</button><button type="button" aria-pressed="false" data-week="1">09–15/11</button><button type="button" aria-pressed="false" data-week="2">02–08/11</button></div><div><strong data-text="demoMetrics">Atendimentos na semana</strong><output class="demo-total" aria-live="polite">35</output><div class="demo-bars" aria-hidden="true"><i style="--height:38%"></i><i style="--height:53%"></i><i style="--height:71%"></i><i style="--height:62%"></i><i style="--height:88%"></i><i style="--height:74%"></i><i style="--height:55%"></i></div></div></div><div class="demo-tickets"><strong data-text="demoTickets">Tickets recentes</strong><small data-text="demoOne">#102 · Verificação · Aberto</small><small data-text="demoTwo">#101 · Atendimento · Encerrado</small></div></div></div>
+      <div class="project-art"><div class="demo"><div class="demo-top"><strong>CGEx</strong><small data-text="demoLabel">Demonstração · dados fictícios</small></div><div class="demo-grid"><div class="demo-weeks"><strong data-text="demoWeeks">Semanas</strong><button type="button" aria-pressed="true" data-week="0">16–22/11</button><button type="button" aria-pressed="false" data-week="1">09–15/11</button><button type="button" aria-pressed="false" data-week="2">02–08/11</button></div><div><strong data-text="demoMetrics">Atendimentos na semana</strong><output class="demo-total" aria-live="polite">35</output><div class="demo-bars" aria-hidden="true"><i style="--height:38%"></i><i style="--height:53%"></i><i style="--height:71%"></i><i style="--height:62%"></i><i style="--height:88%"></i><i style="--height:74%"></i><i style="--height:55%"></i></div></div></div><div class="demo-tickets"><strong data-text="demoTickets">Tickets recentes</strong><small data-text="demoOne">#102 · Verificação · Aberto</small><small data-text="demoTwo">#101 · Atendimento · Encerrado</small></div></div>
+        <details class="embed-editor">
+          <summary><span data-text="editEmbed">Testar editor de embeds</span> <b aria-hidden="true">+</b></summary>
+          <div class="embed-fields"><label><span data-text="embedTitle">Título da mensagem</span><input id="embed-title" maxlength="100" placeholder="Inscrições abertas"></label><label><span data-text="embedColor">Cor lateral</span><input id="embed-color" type="color" value="#a497ed"></label></div>
+          <div class="embed-message"><div class="embed-author">CGEx <small>BOT</small></div><div class="embed-card"><strong id="embed-result">Inscrições abertas</strong><span data-text="sampleBody">Confira os detalhes no canal de anúncios.</span></div></div>
+        </details></div>
       <div class="project-copy">
         <span class="category" data-text="dashboard">Bot e painel web</span>
         <h3>CGEx</h3>
@@ -268,7 +296,7 @@ article[id]{scroll-margin-top:115px}
           <a class="project-link" href="https://estacao-revalida.vercel.app/" target="_blank" rel="noopener"><span data-text="visit">Abrir projeto</span><span aria-hidden="true">↗</span></a>
           <a class="project-link source-link" href="https://github.com/mingauzx/estacao-revalida" target="_blank" rel="noopener"><span data-text="sourceCode">Código-fonte</span><span aria-hidden="true">↗</span></a>
           
-        </div>
+        <a id="hire-revalida" class="project-link hire-link" href="https://wa.me/5567992465983?text=Oi%2C%20Miguel!%20Vi%20o%20projeto%20Esta%C3%A7%C3%A3o%20Revalida%20no%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20site." target="_blank" rel="noopener"><span data-text="hire">Quero um site assim</span> ↗</a></div>
       </div>
     </article>
 <article class="project cema" id="projeto-cema">
@@ -410,6 +438,17 @@ article[id]{scroll-margin-top:115px}
   }
   slider.addEventListener('input', drawApple);
   drawApple();
+  Object.assign(translations['pt-BR'], {"intro":"miguel.","bio":"Crio sites, painéis e bots para comunidades.","seeProjects":"Explorar projetos","editEmbed":"Testar editor de embeds","embedTitle":"Título da mensagem","embedColor":"Cor lateral","sampleTitle":"Inscrições abertas","sampleBody":"Confira os detalhes no canal de anúncios.","hire":"Quero um site assim"});
+  Object.assign(translations.en, {"intro":"miguel.","bio":"I build websites, dashboards and bots for communities.","seeProjects":"Explore projects","editEmbed":"Try the embed editor","embedTitle":"Message title","embedColor":"Accent color","sampleTitle":"Registration is open","sampleBody":"See the announcement channel for details.","hire":"I want a site like this"});
+  const embedTitle = document.getElementById('embed-title');
+  const embedResult = document.getElementById('embed-result');
+  function updateEmbed() {
+    embedResult.textContent = embedTitle.value.trim() || embedTitle.placeholder;
+  }
+  embedTitle.addEventListener('input', updateEmbed);
+  document.getElementById('embed-color').addEventListener('input', event => {
+    embedResult.parentElement.style.borderColor = event.target.value;
+  });
   const languageButtons = document.querySelectorAll('[data-language]');
   const translatedElements = document.querySelectorAll('[data-text]');
   const languageGroup = document.querySelector('.languages');
@@ -428,6 +467,10 @@ article[id]{scroll-margin-top:115px}
     const copy = translations[language];
     document.documentElement.lang = language;
     document.title = copy.title;
+    embedTitle.placeholder = copy.sampleTitle;
+    updateEmbed();
+    const inquiry = language === 'en' ? 'Hi Miguel! I saw Estação Revalida in your portfolio and would like to discuss a website.' : "Oi, Miguel! Vi o projeto Estação Revalida no seu portfólio e queria conversar sobre um site.";
+    document.getElementById('hire-revalida').href = 'https://wa.me/5567992465983?text=' + encodeURIComponent(inquiry);
     languageGroup.setAttribute('aria-label', copy.language);
     for (const element of translatedElements) element.textContent = copy[element.dataset.text];
     for (const button of languageButtons) {
@@ -489,7 +532,22 @@ article[id]{scroll-margin-top:115px}
   const sectionLinks = document.querySelectorAll('header nav a');
   const sections = Array.from(sectionLinks, link => document.getElementById(link.hash.slice(1)));
 
+  const cover = document.querySelector('.hero');
+  const lightMotion = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+  cover.addEventListener('pointermove', event => {
+    if (!lightMotion.matches) return;
+    const rect = cover.getBoundingClientRect();
+    cover.style.setProperty('--light-x', (event.clientX - rect.left) + 'px');
+    cover.style.setProperty('--light-y', (event.clientY - rect.top) + 'px');
+  });
+  cover.addEventListener('pointerleave', () => {
+    cover.style.removeProperty('--light-x');
+    cover.style.removeProperty('--light-y');
+  });
+  const track = document.querySelector('.reading-track');
   function updateActiveSection() {
+    const travel = document.documentElement.scrollHeight - innerHeight;
+    track.style.setProperty('--read', travel > 0 ? Math.min(1, Math.max(0, scrollY / travel)) : 1);
     const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
     const readingLine = headerBottom + (window.innerHeight - headerBottom) * 0.22;
     const currentSection = sections.findLast(section => section.getBoundingClientRect().top <= readingLine);

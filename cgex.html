@@ -30,6 +30,12 @@ button{padding:7px 11px;border:1px solid #666;border-radius:20px;background:#212
 button[aria-pressed=true]{background:#f8f6f1;color:#101010}
 :focus-visible{outline:2px solid #f7b4b9;outline-offset:4px}
 @media(max-width:750px){.flow{grid-template-columns:1fr}}
+.whatsapp-dock{position:fixed;z-index:8;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 17px;border:1px solid #b8c8b4;border-radius:99px;background:#e1ecdb;color:#1e3327;font:650 .9rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 24px #0005}
+.whatsapp-dock svg{width:21px;height:21px;flex:none}.whatsapp-dock:focus-visible{outline:3px solid #94dbaa;outline-offset:4px}
+footer{margin-bottom:80px}html{scroll-padding-bottom:80px}
+@media(max-width:600px){.whatsapp-dock{padding:0;justify-content:center;width:48px;min-height:48px}.whatsapp-dock span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.whatsapp-dock{transition:background .2s,transform .2s}.whatsapp-dock:hover{transform:translateY(-3px);background:#f4ffed}}
+.intro{border-bottom:1px solid #49443f;margin-bottom:30px;background:radial-gradient(ellipse at 18% 0%,#ba80801a,transparent 65%)}.flow li{border-top:2px solid #b38286;background:linear-gradient(155deg,#292322,#191817)}.flow{gap:18px}.sample{border-radius:0 8px 8px 0}
 </style>
 </head>
 <body>
@@ -51,12 +57,16 @@ button[aria-pressed=true]{background:#f8f6f1;color:#101010}
 </section>
 </main>
 <footer><span>Miguel</span><a href="https://cgex-control-center-production.up.railway.app/" data-en="Open the CGEx dashboard ↗">Abrir o painel da CGEx ↗</a></footer>
+<a class="whatsapp-dock" target="_blank" rel="noopener" href="https://wa.me/5567992465983?text=Oi%2C%20Miguel!%20Vi%20o%20estudo%20de%20caso%20da%20CGEx%20e%20queria%20conversar%20sobre%20um%20bot%20ou%20painel." aria-label="Falar com Miguel pelo WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.8 11.6a8.9 8.9 0 0 1-13 7.9l-4.7 1.2 1.2-4.5A8.9 8.9 0 1 1 20.8 11.6Z"/><path d="M8.7 7.1c.4-.1.6.2.8.7l.7 1.5c.2.4-.4.9-.7 1.3.7 1.5 2.1 2.8 3.8 3.5l.9-1.1c.2-.2.5-.2.8-.1l1.9 1c.3.2.2.7 0 1.1-.4.9-1.3 1.3-2.4 1.1-3.6-.7-7-4.1-7.3-6.7-.1-.9.4-2.1 1.5-2.3Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
 <script>
 const labels = Array.from(document.querySelectorAll('[data-en]'), element => [element, element.textContent]);
 const buttons = document.querySelectorAll('header button');
 const key = 'portfolio-miguel-language';
 function setLanguage(language) {
   document.documentElement.lang = language;
+    const dock = document.querySelector('.whatsapp-dock');
+    dock.href = 'https://wa.me/5567992465983?text=' + encodeURIComponent(language === 'en' ? "Hi Miguel! I saw the CGEx case study and would like to discuss a bot or dashboard." : "Oi, Miguel! Vi o estudo de caso da CGEx e queria conversar sobre um bot ou painel.");
+    dock.setAttribute('aria-label', language === 'en' ? 'Message Miguel on WhatsApp' : 'Falar com Miguel pelo WhatsApp');
   document.title = language === 'en' ? 'CGEx — Miguel’s Portfolio' : 'CGEx — Portfólio de Miguel';
   for (const [element, original] of labels) element.textContent = language === 'en' ? element.dataset.en : original;
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.lang === language));

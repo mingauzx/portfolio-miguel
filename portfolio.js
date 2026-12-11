@@ -101,6 +101,8 @@
     embedResult.parentElement.style.borderColor = event.target.value;
   });
   const languageButtons = document.querySelectorAll('[data-language]');
+  Object.assign(translations['pt-BR'],{"heroNote":"Feito de curiosidade, código e um pouco de café.","filterAll":"Todos","filterWeb":"Sites","filterTools":"Ferramentas","aboutKicker":"01 / Quem está por trás","practiceKicker":"02 / Na prática","studyKicker":"03 / Formação","studyDetail":"Técnico em Informática · Campus Ponta Porã","stackKicker":"04 / Minha caixa de ferramentas","moreStudies":"Ver estudos ↗","githubTitle":"Do meu GitHub","githubIntro":"Projetos públicos atualizados recentemente, direto do GitHub.","githubLoading":"Carregando projetos públicos…","githubProfile":"Ver perfil completo ↗","caseDetails":"Bastidores do projeto","challenge":"Objetivo","solution":"Solução","quimicaGoal":"Transformar um conceito abstrato em uma experiência prática.","quimicaSolution":"Modelo interativo de superfície de contato e exercícios de química.","revalidaGoal":"Apresentar uma mentoria de forma clara e profissional.","revalidaSolution":"Página institucional com conteúdo organizado, SEO e contato direto.","cemaGoal":"Facilitar o acesso às informações escolares.","cemaSolution":"Organização das etapas de ensino e atalhos para matrícula.","ebGoal":"Centralizar ferramentas de uma comunidade Roblox.","ebSolution":"Perfis, hierarquia e acompanhamento de progressão em uma plataforma em desenvolvimento."});
+  Object.assign(translations.en,{"heroNote":"Made with curiosity, code and a little coffee.","filterAll":"All","filterWeb":"Websites","filterTools":"Tools","aboutKicker":"01 / Behind the screen","practiceKicker":"02 / In practice","studyKicker":"03 / Education","studyDetail":"Technical IT program · Ponta Porã Campus","stackKicker":"04 / My toolbox","moreStudies":"Explore studies ↗","githubTitle":"From my GitHub","githubIntro":"Recently updated public projects, straight from GitHub.","githubLoading":"Loading public projects…","githubProfile":"View full profile ↗","caseDetails":"Behind the project","challenge":"Goal","solution":"Solution","quimicaGoal":"Turn an abstract concept into a practical experience.","quimicaSolution":"Interactive surface-area model and chemistry exercises.","revalidaGoal":"Present a mentoring service clearly and professionally.","revalidaSolution":"Organized institutional page, search metadata and direct contact.","cemaGoal":"Make school information easier to find.","cemaSolution":"Education program pages and enrollment shortcuts.","ebGoal":"Centralize tools for a Roblox community.","ebSolution":"Profiles, ranks and progression tracking in a platform under development."});
   const translatedElements = document.querySelectorAll('[data-text]');
   const languageGroup = document.querySelector('.languages');
   const preferenceKey = 'portfolio-miguel-language';
@@ -127,7 +129,7 @@
     const inquiry = language === 'en' ? 'Hi Miguel! I saw Estação Revalida in your portfolio and would like to discuss a website.' : "Oi, Miguel! Vi o projeto Estação Revalida no seu portfólio e queria conversar sobre um site.";
     document.getElementById('hire-revalida').href = 'https://wa.me/5567992465983?text=' + encodeURIComponent(inquiry);
     languageGroup.setAttribute('aria-label', copy.language);
-    for (const element of translatedElements) element.textContent = copy[element.dataset.text];
+    for (const element of translatedElements) if (copy[element.dataset.text] !== undefined) element.textContent = copy[element.dataset.text];
     for (const button of languageButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     }
@@ -228,11 +230,16 @@
     close.addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
     dialog.addEventListener('close',()=>{frame.removeAttribute('src')});
+    const deviceBar=document.createElement('div'); deviceBar.className='preview-devices';
+    const deviceButtons=['desktop','phone'].map(device=>{const b=document.createElement('button');b.type='button';b.dataset.device=device;b.addEventListener('click',()=>{dialog.dataset.device=device;syncDevice()});deviceBar.append(b);return b;});
+    frame.before(deviceBar);
+    function syncDevice(){const en=document.documentElement.lang==='en';deviceButtons.forEach(b=>{b.textContent=b.dataset.device==='desktop'?(en?'Desktop':'Computador'):(en?'Mobile':'Celular');b.setAttribute('aria-pressed',String(b.dataset.device===dialog.dataset.device));});}
     const buttons=[];
     for(const card of document.querySelectorAll('.project')) {
       const original=card.querySelector('iframe');
+      const live=original?.src || card.querySelector('.project-actions a')?.href;
       const actions=card.querySelector('.project-actions');
-      if(!original||!actions)continue;
+      if(!live||!actions||card.id==='projeto-cgex')continue;
       const btn=document.createElement('button');
       btn.type='button';btn.className='expand-preview';buttons.push(btn);
       btn.addEventListener('click',()=>{
@@ -240,8 +247,8 @@
         const title=card.querySelector('h3').textContent;
         dialog.querySelector('strong').textContent=title;
         close.setAttribute('aria-label',en?'Close preview':'Fechar prévia');
-        frame.title=title;frame.src=original.src;
-        const link=dialog.querySelector('a');link.href=original.src;link.textContent=en?'Open original website':'Abrir site original';
+        frame.title=title;frame.src=live; dialog.dataset.device='desktop'; syncDevice();
+        const link=dialog.querySelector('a');link.href=live;link.textContent=en?'Open original website':'Abrir site original';
         dialog.showModal();
       });
       actions.append(btn);
@@ -249,3 +256,23 @@
     const sync=()=>buttons.forEach(b=>b.textContent=document.documentElement.lang==='en'?'Expand preview ↗':'Ampliar prévia ↗');
     sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
+
+  // Editorial theme, project filters and live public GitHub data.
+  const themeToggle=document.getElementById('theme-toggle');
+  function applyTheme(theme){document.documentElement.dataset.theme=theme;themeToggle.setAttribute('aria-pressed',String(theme==='light'));themeToggle.firstElementChild.textContent=theme==='light'?'☾':'☼';document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#f5f2eb':'#101010';syncThemeLabel();}
+  function syncThemeLabel(){const en=document.documentElement.lang==='en';const light=document.documentElement.dataset.theme==='light';themeToggle.setAttribute('aria-label',en?(light?'Switch to dark theme':'Switch to light theme'):(light?'Ativar tema escuro':'Ativar tema claro'));}
+  let savedTheme;try{savedTheme=localStorage.getItem('portfolio-theme')}catch{}
+  applyTheme(savedTheme==='light'?'light':'dark');
+  themeToggle.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';applyTheme(t);try{localStorage.setItem('portfolio-theme',t)}catch{}});
+  const filters=document.querySelectorAll('[data-filter]');
+  const published=document.querySelectorAll('.projects > .project');
+  function filterProjects(filter){filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));published.forEach(card=>{const type=card.id==='projeto-cgex'||card.id==='projeto-quimica'?'tools':'web';card.hidden=filter!=='all'&&type!==filter;});}
+  filters.forEach(b=>b.addEventListener('click',()=>filterProjects(b.dataset.filter)));
+  document.querySelectorAll('a[href="#projeto-cgex"]').forEach(a=>a.addEventListener('click',()=>filterProjects('all')));
+  const feed=document.getElementById('github-feed');
+  let publicRepos=null,feedFailed=false;
+  function renderFeed(){const en=document.documentElement.lang==='en';if(!publicRepos){feed.textContent=feedFailed?(en?'Live data unavailable. Visit my GitHub profile.':'Dados ao vivo indisponíveis. Acesse meu perfil no GitHub.'):(en?'Loading public projects…':'Carregando projetos públicos…');return;}
+    feed.replaceChildren();if(!publicRepos.length){feed.textContent=en?'No public projects found.':'Nenhum projeto público encontrado.';return;}
+    publicRepos.forEach(repo=>{const a=document.createElement('a');a.className='github-repo';a.href='https://github.com/mingauzx/'+encodeURIComponent(repo.name);a.target='_blank';a.rel='noopener';const title=document.createElement('strong');title.textContent=repo.name+' ↗';const desc=document.createElement('span');desc.textContent=repo.description||(en?'Public repository':'Repositório público');const meta=document.createElement('small');meta.textContent=[repo.language,new Intl.DateTimeFormat(en?'en-US':'pt-BR',{dateStyle:'medium'}).format(new Date(repo.pushed_at))].filter(Boolean).join(' · ');a.append(title,desc,meta);feed.append(a);});}
+  fetch('https://api.github.com/users/mingauzx/repos?sort=pushed&direction=desc&per_page=12',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('GitHub unavailable');return r.json()}).then(data=>{publicRepos=data.filter(r=>!r.fork&&r.pushed_at).slice(0,4);renderFeed()}).catch(()=>{feedFailed=true;renderFeed()});
+  new MutationObserver(()=>{syncThemeLabel();renderFeed();document.querySelector('.gallery-filter').setAttribute('aria-label',document.documentElement.lang==='en'?'Filter projects':'Filtrar projetos');}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

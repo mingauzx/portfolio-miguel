@@ -350,7 +350,12 @@ function setupHome() {
     const currentSection = sections
       .slice()
       .reverse()
-      .find((section) => section && section.getBoundingClientRect().top <= readingLine);
+      .find(
+        (section) =>
+          section &&
+          section.getBoundingClientRect().top <= readingLine &&
+          section.getBoundingClientRect().bottom > readingLine,
+      );
     for (const link of sectionLinks) {
       if (link.hash === "#" + currentSection?.id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -648,14 +653,17 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-let notice;
-async function copyContact(value) {
-  clearTimeout(notice);
+const notices = new WeakMap();
+async function copyContact(value, feedback = document.querySelector("#feedback")) {
+  clearTimeout(notices.get(feedback));
   try {
     await navigator.clipboard.writeText(value);
     feedback.textContent = localize("Copiado!", "Copied!");
     pop(feedback);
-    notice = setTimeout(() => (feedback.textContent = ""), 2500);
+    notices.set(
+      feedback,
+      setTimeout(() => (feedback.textContent = ""), 2500),
+    );
   } catch {
     const field = document.createElement("input");
     field.readOnly = true;
@@ -749,7 +757,7 @@ function observeSections() {
   );
   document
     .querySelectorAll(
-      ".hero-copy,.space,.section-heading,.gallery-filter,.project-copy,.project-art,.apple-lab,#em-desenvolvimento>h2,.bento-intro,.about-focus,.bento-school,.bento-stack,#tecnologias>h2,.learning,.github-feed,.contact,.intro,#flow-title,.steps,.flow,footer",
+      ".hero-copy,.space,.section-heading,.gallery-filter,#ideia h2,.builder,.project-copy,.project-art,.apple-lab,#em-desenvolvimento>h2,.bento-intro,.about-focus,.bento-school,.bento-stack,#tecnologias>h2,.learning,.github-feed,.contact,.intro,#flow-title,.steps,.flow,footer",
     )
     .forEach((el) => observer.observe(el));
 }
@@ -760,6 +768,13 @@ function motionLabel() {
     : localize("Pausar animação", "Pause animation");
   motion.textContent = label;
   quick.title = label;
+  const gameMotion = document.querySelector("#game-motion");
+  if (gameMotion) {
+    gameMotion.textContent = paused ? localize("Retomar", "Resume") : localize("Pausar", "Pause");
+    gameMotion.setAttribute("aria-label", label);
+    gameMotion.setAttribute("aria-pressed", paused);
+    gameMotion.onclick = toggleMotion;
+  }
   quick.setAttribute("aria-label", label);
   for (const b of [motion, quick]) b.setAttribute("aria-pressed", paused);
 }
@@ -928,3 +943,298 @@ function drawPlanet(canvas) {
   rings(0);
 }
 if (!isCase) drawPlanet(document.querySelector("#planet"));
+
+// Rota estelar: coordenadas no mesmo espaço do SVG, em unidades de jogo.
+function setupMission() {
+  const dialog = document.querySelector("#mission");
+  const chart = dialog.querySelector("#chart");
+  const line = chart.querySelector("polyline");
+  const probe = chart.querySelector("#probe");
+  const flight = dialog.querySelector("#flight");
+  const discovery = dialog.querySelector("#discovery");
+  const undo = dialog.querySelector("#undo");
+  const restart = dialog.querySelector("#restart");
+  const maps = [
+    [
+      [94, 65, "cgex"],
+      [207, 39, "quimica"],
+      [356, 97, "revalida"],
+      [319, 243, "cema"],
+      [145, 257, "eb"],
+    ],
+    [
+      [350, 246, "quimica"],
+      [125, 247, "revalida"],
+      [200, 145, "cgex"],
+      [299, 53, "eb"],
+      [85, 47, "cema"],
+    ],
+    [
+      [283, 163, "eb"],
+      [135, 111, "cgex"],
+      [342, 40, "cema"],
+      [175, 245, "revalida"],
+      [213, 48, "quimica"],
+    ],
+  ];
+  const next = dialog.querySelector("#next-map");
+  let level = 0;
+  let targets = maps[level];
+  const start = [43, 171];
+  const path = [start];
+  const distance = (a, b) => Math.round(Math.hypot(a[0] - b[0], a[1] - b[1]));
+  function shortest(from, remaining) {
+    if (!remaining.length) return 0;
+    return Math.min(
+      ...remaining.map(
+        (p) =>
+          distance(from, p) +
+          shortest(
+            p,
+            remaining.filter((q) => q !== p),
+          ),
+      ),
+    );
+  }
+  let goal = shortest(start, targets);
+  let recordKey = "miguel-route-v1-0";
+  let best = Number(readPref(recordKey)) || Infinity;
+  const stars = targets.map((_, i) => {
+    const star = document.createElement("button");
+    star.className = "star";
+    star.innerHTML = "<span>✦</span>";
+
+    star.onclick = () => {
+      const point = targets[i];
+      if (path.includes(point)) return;
+      path.push(point);
+      update();
+      pop(flight);
+    };
+    chart.append(star);
+    return star;
+  });
+  function update() {
+    const last = path[path.length - 1];
+    const previous = path[path.length - 2] || last;
+    const score = path.slice(1).reduce((sum, p, i) => sum + distance(path[i], p), 0);
+    const complete = path.length === targets.length + 1;
+    if (complete && score < best) {
+      best = score;
+      remember(recordKey, String(best));
+    }
+    next.hidden = !complete;
+    next.textContent =
+      level === maps.length - 1
+        ? localize("Voltar ao mapa 1", "Back to map 1")
+        : localize("Próximo mapa →", "Next map →");
+    const count = path.length - 1;
+    undo.disabled = !count;
+    line.setAttribute("points", path.map(([x, y]) => x + "," + y).join(" "));
+    probe.style.left = last[0] / 4 + "%";
+    probe.style.top = last[1] / 3 + "%";
+    probe.style.rotate = Math.atan2(last[1] - previous[1], last[0] - previous[0]) + Math.PI / 2 + "rad";
+    stars.forEach((star, i) => {
+      star.style.left = targets[i][0] / 4 + "%";
+      star.style.top = targets[i][1] / 3 + "%";
+      const visited = path.includes(targets[i]);
+      star.setAttribute("aria-disabled", visited);
+      star.setAttribute(
+        "aria-label",
+        localize("Estrela ", "Star ") + (i + 1) + (visited ? localize(" visitada", " visited") : ""),
+      );
+    });
+    const label = complete
+      ? score === goal
+        ? localize("Rota perfeita!", "Perfect route!")
+        : localize("Missão concluída!", "Mission complete!")
+      : count + " / 5 ✦";
+    flight.textContent =
+      localize("Mapa ", "Map ") +
+      (level + 1) +
+      "/" +
+      maps.length +
+      " · " +
+      label +
+      " · " +
+      score +
+      localize(" pontos de distância", " distance points") +
+      " · " +
+      localize("Meta ", "Goal ") +
+      goal +
+      (isFinite(best) ? " · " + localize("Recorde ", "Best ") + best : "");
+    discovery.hidden = !count;
+    if (count) {
+      const target = document.getElementById("projeto-" + last[2]);
+      discovery.href = "#" + target.id;
+      discovery.textContent =
+        localize("Explorar ", "Explore ") + target.querySelector("h3").textContent + " →";
+    }
+  }
+  discovery.onclick = () => {
+    dialog.close();
+    document.querySelector('[data-filter="all"]').click();
+  };
+  undo.onclick = () => {
+    if (path.length > 1) path.pop();
+    update();
+  };
+  next.onclick = () => {
+    level = (level + 1) % maps.length;
+    targets = maps[level];
+    goal = shortest(start, targets);
+    recordKey = "miguel-route-v1-" + level;
+    best = Number(readPref(recordKey)) || Infinity;
+    restart.click();
+    enter(chart);
+  };
+  restart.onclick = () => {
+    path.length = 1;
+    update();
+    stars[0].focus();
+  };
+  chart
+    .querySelector("canvas")
+    .getContext("2d")
+    .drawImage(document.querySelector("#planet"), 0, 0, 600, 450);
+  document.querySelector(".launch").onclick = () => {
+    update();
+    dialog.showModal();
+    enter(dialog);
+  };
+  dialog.querySelector("#leave").onclick = () => dialog.close();
+  update();
+  return update;
+}
+
+// As opções são exemplos do trabalho apresentado no portfólio.
+function setupBrief() {
+  const plans = [
+    {
+      name: ["Site", "Website"],
+      intro: ["um site", "a website"],
+      example: "revalida",
+      features: [
+        ["Apresentação da marca", "Brand introduction"],
+        ["Contato por WhatsApp", "WhatsApp contact"],
+        ["Otimização para buscas", "Search optimization"],
+      ],
+    },
+    {
+      name: ["Bot para Discord", "Discord bot"],
+      intro: ["um bot para Discord", "a Discord bot"],
+      example: "cgex",
+      features: [
+        ["Verificação de membros", "Member verification"],
+        ["Tickets de suporte", "Support tickets"],
+        ["Mensagens com embeds", "Embed messages"],
+      ],
+    },
+    {
+      name: ["Painel web", "Dashboard"],
+      intro: ["um painel web", "a web dashboard"],
+      example: "cgex",
+      features: [
+        ["Métricas semanais", "Weekly metrics"],
+        ["Histórico de atendimento", "Support history"],
+        ["Lista de tickets", "Ticket list"],
+      ],
+    },
+    {
+      name: ["Experiência interativa", "Interactive experience"],
+      intro: ["uma experiência interativa", "an interactive experience"],
+      example: "quimica",
+      features: [
+        ["Simulador", "Simulator"],
+        ["Exercícios", "Exercises"],
+        ["Visualização 3D", "3D visualization"],
+      ],
+    },
+  ];
+  const kinds = document.querySelector("#kinds");
+  const options = document.querySelector("#options");
+  const note = document.querySelector("#note");
+  const result = document.querySelector("#summary-text");
+  const send = document.querySelector("#send-idea");
+  const example = document.querySelector("#example");
+  const status = document.querySelector("#idea-feedback");
+  const chosen = plans.map(() => new Set());
+  let index = 0;
+  function refresh() {
+    const plan = plans[index];
+    const features = [...chosen[index]].map((i) => localize(...plan.features[i]));
+    const msg =
+      localize("Oi, Miguel! Queria conversar sobre ", "Hi Miguel! I'd like to discuss ") +
+      localize(...plan.intro) +
+      ".";
+    result.textContent = [
+      msg,
+      features.length ? localize("Recursos: ", "Features: ") + features.join(", ") + "." : "",
+      note.value.trim(),
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    status.textContent = "";
+    const link = new URL(contact.href);
+    link.searchParams.set("text", result.textContent);
+    send.href = link.href;
+    const project =
+      plan.example === "revalida" && chosen[index].has(1) && !chosen[index].has(2)
+        ? "cema"
+        : plan.example;
+    const target = document.querySelector("#projeto-" + project);
+    example.href = "#" + target.id;
+    example.textContent =
+      localize("Ver exemplo: ", "View example: ") + target.querySelector("h3").textContent + " →";
+  }
+  const buttons = plans.map((plan, i) => {
+    const b = document.createElement("button");
+    b.onclick = () => {
+      index = i;
+      render();
+      enter(options);
+      pop(result);
+    };
+    kinds.append(b);
+    return b;
+  });
+  function render() {
+    buttons.forEach((b, i) => {
+      b.textContent = localize(...plans[i].name);
+      b.setAttribute("aria-pressed", index === i);
+    });
+    options.replaceChildren();
+    plans[index].features.forEach((feature, i) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = chosen[index].has(i);
+      input.onchange = () => {
+        if (input.checked) chosen[index].add(i);
+        else chosen[index].delete(i);
+        refresh();
+        pop(result);
+      };
+      label.append(input, localize(...feature));
+      options.append(label);
+    });
+    note.placeholder = localize(
+      "Para quem é o projeto? O que ele precisa resolver?",
+      "Who is it for? What should it do?",
+    );
+    refresh();
+  }
+  note.oninput = refresh;
+  example.onclick = () => document.querySelector('[data-filter="all"]').click();
+  document.querySelector("#copy-idea").onclick = () => copyContact(result.textContent, status);
+  render();
+  return render;
+}
+if (!isCase) {
+  const mission = setupMission();
+  const brief = setupBrief();
+  new MutationObserver(() => {
+    mission();
+    brief();
+  }).observe(root, { attributes: true, attributeFilter: ["lang"] });
+}

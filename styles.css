@@ -1254,3 +1254,306 @@ footer {
     transform: translateX(110%);
   }
 }
+/* Rota estelar */
+.orbit {
+  text-align: center;
+}
+.launch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.93rem;
+  background: var(--surface);
+}
+.launch span:first-child {
+  font: 22px Georgia;
+  color: var(--action);
+}
+.launch:hover {
+  border-color: var(--action);
+}
+.github-shortcut {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: bold;
+}
+#mission {
+  width: min(92vw, 590px);
+  padding: clamp(14px, 3vw, 28px);
+  max-height: 94dvh;
+  border-radius: 24px;
+  border: 1px solid #494641;
+  color: #faf8f0;
+  background: radial-gradient(ellipse at 50% 37%, #282521, #101010 65%);
+  --action: #e1ecdb;
+  --line: #555;
+  --ink: #fff;
+  --bg: #101010;
+}
+#mission::backdrop {
+  background: #000c;
+}
+body:has(#mission[open]) {
+  overflow: hidden;
+}
+.mission-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#mission h2 {
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+}
+#mission p {
+  font-size: 1rem;
+  margin-top: 10px;
+  color: #d0cdc4;
+}
+#chart {
+  width: min(100%, 52dvh + 45px);
+  aspect-ratio: 4/3;
+  margin: 10px auto;
+  position: relative;
+  isolation: isolate;
+}
+#chart canvas,
+#chart > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#chart canvas {
+  opacity: 0.56;
+  scale: 0.85;
+}
+.star,
+#probe {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  width: 46px;
+  height: 46px;
+}
+.star {
+  font: 32px Georgia;
+  color: #ffe4a7;
+  text-shadow: 0 0 14px #f8be5b;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+.star:hover {
+  color: #fff;
+  text-decoration: none;
+  background: #ffffff1a;
+}
+.star[aria-disabled="true"] {
+  font-size: 15px;
+  color: white;
+  cursor: default;
+}
+#probe {
+  width: 27px;
+  height: 27px;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px #090909);
+  transition:
+    left 0.45s ease-in-out,
+    top 0.45s ease-in-out,
+    rotate 0.18s;
+}
+#flight {
+  display: block;
+  text-align: center;
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+  color: #e1cc9a;
+  font-size: 0.92rem;
+}
+#discovery {
+  display: block;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 12px 0;
+}
+#undo:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star[aria-disabled="false"] span {
+    animation: shine 1.75s ease-in-out infinite alternate;
+  }
+  .star:nth-child(odd) span {
+    animation-delay: -1.2s;
+  }
+  .launch span:first-child {
+    animation: pulse 1.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes shine {
+  to {
+    scale: 0.8;
+    opacity: 0.76;
+  }
+}
+/* Montador de projeto */
+.builder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 6vw;
+  margin-top: 44px;
+}
+.builder fieldset {
+  padding: 0;
+  border: none;
+  margin: 0 0 26px;
+}
+.builder legend,
+.builder label[for] {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+#kinds {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#kinds button {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 8px 16px;
+}
+#kinds [aria-pressed="true"] {
+  background: var(--mint);
+  color: #1e3327;
+}
+#options label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+#options input {
+  width: 19px;
+  height: 19px;
+  accent-color: #a0c3a2;
+  margin: 0;
+}
+#note,
+.draft,
+#idea-feedback input {
+  width: 100%;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  font: inherit;
+  resize: vertical;
+}
+.draft {
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 22px;
+}
+#summary-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 24px 0;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 1.65vw, 1.45rem);
+  letter-spacing: -0.025em;
+}
+#example {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#idea-feedback:not(:empty) {
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .orbit .space {
+    margin-inline: auto;
+  }
+  .builder {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .launch {
+    margin-top: 8px;
+  }
+  .hero .actions {
+    gap: 12px;
+  }
+  .github-shortcut {
+    width: 100%;
+    font-size: 0.91rem;
+    margin: 0;
+  }
+  .hero .button {
+    padding-inline: 12px;
+  }
+  .draft {
+    padding-right: 52px;
+  }
+}
+@media (max-width: 380px) {
+  .hero .button {
+    font-size: 0.8rem;
+    padding-inline: 10px;
+  }
+  .hero .actions {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #probe {
+    transition: none;
+  }
+}
+html:not(.paused) button.star:hover {
+  translate: -50% -50%;
+}
+@media (max-width: 420px) {
+  .mission-top {
+    gap: 6px;
+    font-size: 0.88rem;
+  }
+  .mission-top .button {
+    padding: 6px 10px;
+    min-height: 42px;
+  }
+}
+#next-map {
+  display: flex;
+  margin: 12px auto 0;
+}
+@media (max-width: 390px) {
+  .launch {
+    margin-right: 32px;
+    padding-inline: 12px;
+  }
+  #quick-motion {
+    right: 8px;
+  }
+  .whatsapp-dock {
+    right: 6px;
+  }
+}

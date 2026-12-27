@@ -65,14 +65,51 @@
             <a class="button primary" href="#projetos"
               ><span data-text="seeProjects">Explorar projetos</span><span aria-hidden="true">↓</span></a
             >
-            <a class="button" href="https://github.com/mingauzx">GitHub</a>
+            <a class="button" href="#ideia" data-en="Plan a project">Montar projeto</a>
+            <a class="github-shortcut" href="https://github.com/mingauzx">GitHub</a>
           </div>
         </div>
-        <div class="space" aria-hidden="true">
-          <canvas id="planet" width="1200" height="900"></canvas>
-          <i>✦</i><i>✦</i><i>✦</i>
+        <div class="orbit">
+          <div class="space" aria-hidden="true">
+            <canvas id="planet" width="1200" height="900"></canvas>
+            <i>✦</i><i>✦</i><i>✦</i>
+          </div>
+
+          <button class="launch" aria-haspopup="dialog" aria-controls="mission">
+            <span aria-hidden="true">✦</span>
+            <span data-en="Play · Star route">Jogar · Rota estelar</span>
+          </button>
         </div>
       </section>
+      <dialog id="mission" aria-labelledby="mission-title">
+        <div class="mission-top">
+          <h2 id="mission-title" data-en="Star route">Rota estelar</h2>
+          <button id="leave" data-en="Close ×">Fechar ×</button>
+        </div>
+        <p id="rules" data-en="Tap the five stars to pilot the probe. Find the shortest route.">
+          Toque nas cinco estrelas para pilotar a sonda. Tente fazer o caminho mais curto.
+        </p>
+        <div id="chart" role="group" aria-describedby="rules">
+          <canvas width="600" height="450" aria-hidden="true"></canvas>
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <polyline fill="none" stroke="#e1cc9a" stroke-width="1.6" stroke-dasharray="5 4" />
+          </svg>
+          <span id="probe" aria-hidden="true"
+            ><svg viewBox="0 0 32 32">
+              <path d="M3 28 16 3 29 28 16 22Z" fill="#f8f6f1" />
+              <path d="M12 25 16 32 20 25Z" fill="#f9bd66" /></svg
+          ></span>
+        </div>
+
+        <output id="flight" aria-live="polite"></output>
+        <div class="mission-top">
+          <button id="undo" data-en="Undo">Desfazer</button>
+          <button id="game-motion">Pausar</button>
+          <button class="button" id="restart" data-en="Restart">Reiniciar</button>
+        </div>
+        <button hidden id="next-map" class="button primary"></button>
+        <a hidden id="discovery"></a>
+      </dialog>
       <section id="projetos">
         <div class="section-heading">
           <h2 data-text="projects">Projetos</h2>
@@ -718,6 +755,45 @@
           data-text="githubProfile"
           >Ver perfil completo</a
         >
+      </section>
+      <section id="ideia">
+        <h2 data-en="What would you like to build?">O que você quer criar?</h2>
+        <p data-en="Choose a project and its features. You can review the message before sending it.">
+          Escolha o projeto e os recursos. Você pode revisar a mensagem antes de enviar.
+        </p>
+        <div class="builder">
+          <div>
+            <fieldset>
+              <legend data-en="01 / Project type">01 / Tipo de projeto</legend>
+              <div id="kinds"></div>
+            </fieldset>
+            <fieldset>
+              <legend data-en="02 / Choose features">02 / Escolha os recursos</legend>
+              <div id="options"></div>
+            </fieldset>
+            <label for="note" data-en="03 / Tell me about your idea (optional)"
+              >03 / Conte sua ideia (opcional)</label
+            >
+            <textarea id="note" rows="3" maxlength="400"></textarea>
+          </div>
+          <div class="draft">
+            <span class="category" data-en="Your message">Sua mensagem</span>
+            <p id="summary-text" aria-live="polite"></p>
+            <a id="example"></a>
+            <div class="actions">
+              <a
+                id="send-idea"
+                class="button primary"
+                target="_blank"
+                rel="noopener"
+                data-en="Open WhatsApp"
+                >Abrir WhatsApp</a
+              >
+              <button class="button" id="copy-idea" data-en="Copy message">Copiar mensagem</button>
+            </div>
+            <div id="idea-feedback" role="status"></div>
+          </div>
+        </div>
       </section>
       <section id="contato" class="contact">
         <h2 data-text="contactTitle">Bora conversar?</h2>

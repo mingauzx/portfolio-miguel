@@ -503,9 +503,10 @@ footer {
 .demo-bars i {
   background: var(--accent);
   width: 100%;
-  height: var(--height);
+  height: 100%;
+  transform-origin: bottom;
+  transform: scaleY(var(--height));
   border-radius: 4px 4px 0 0;
-  transition: height 0.25s;
 }
 .embed-editor {
   margin-top: 12px;
@@ -908,7 +909,8 @@ footer {
     width: 100%;
   }
 }
-.paused * {
+.paused *,
+.paused *::backdrop {
   animation-play-state: paused !important;
   transition: none !important;
 }
@@ -938,4 +940,317 @@ footer {
 }
 .hero p {
   text-wrap: balance;
+}
+
+/* Movimento: duração dos ciclos e resposta ao toque */
+:root {
+  --float: 9s;
+  --aura: 17s;
+  --orbit: 34s;
+  --hover: 280ms;
+  --spring: cubic-bezier(0.2, 0.85, 0.32, 1.35);
+}
+#quick-motion {
+  position: fixed;
+  bottom: 76px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  z-index: 6;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+#quick-motion span {
+  width: 12px;
+  height: 14px;
+  border-inline: 4px solid currentColor;
+}
+#quick-motion[aria-pressed="true"] span {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid currentColor;
+  margin-left: 9px;
+}
+#quick-motion:focus-visible {
+  outline-offset: 2px;
+}
+.primary,
+.project-actions a:first-child {
+  background: #e1cc9a;
+  border-color: #e1cc9a;
+  color: #211d13;
+}
+[data-theme="light"] .primary:hover,
+[data-theme="light"] .project-actions a:first-child:hover {
+  color: var(--bg);
+}
+#apple-model g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#cut-count,
+.intro-label,
+.category,
+.bento-kicker {
+  display: inline-block;
+}
+.progress {
+  height: 3px;
+  background: var(--line);
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: #c58c93;
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+.flow li {
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s,
+    transform 0.24s;
+}
+#feedback {
+  color: var(--action);
+  font-weight: bold;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: -2;
+    top: -12vh;
+    right: -10vw;
+    width: 74vw;
+    height: 85vh;
+    background: radial-gradient(ellipse, #deca9820, transparent 68%);
+    animation: nebula var(--aura) ease-in-out infinite alternate;
+  }
+  #planet {
+    animation: float var(--float) ease-in-out infinite alternate;
+  }
+  .space::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 28%, #fcf7e6, #776f5d 42%, #191816 69%);
+    box-shadow: 0 0 14px #f0ddac25;
+    animation: moon var(--orbit) linear infinite;
+  }
+  .hero .primary span:last-child {
+    animation: guide 1.8s ease-in-out infinite;
+  }
+  .reading-track i {
+    position: relative;
+    transition: transform 0.16s ease-out;
+  }
+  .reading-track i::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -1px;
+    width: 42px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #e1cc9a);
+    box-shadow: 0 0 10px #e1cc9a66;
+  }
+  .intro-label::before {
+    animation: beacon 2.8s ease-out infinite;
+  }
+  .project-actions a,
+  .button,
+  button,
+  .whatsapp-dock,
+  .github-repo,
+  .project-link,
+  nav a,
+  .project-tech li,
+  .stack-tags span,
+  .brand span {
+    transition:
+      translate var(--hover) var(--spring),
+      scale var(--hover) var(--spring),
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.25s,
+      rotate 0.42s var(--spring);
+  }
+  .button,
+  .project-actions a:first-child,
+  .gallery-filter button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .button::before,
+  .project-actions a:first-child::before,
+  .gallery-filter button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, #fff6 49%, transparent 72%);
+    transform: translateX(-120%);
+  }
+  .demo,
+  .desktop-device,
+  .phone,
+  .eb-preview,
+  .learning article,
+  .apple-lab,
+  .embed-editor {
+    transition:
+      transform 0.22s ease-out,
+      border-color 0.3s,
+      box-shadow 0.36s;
+  }
+  .embed-card {
+    transition: border-color 0.18s;
+  }
+  .embed-editor b {
+    transition: rotate 0.35s var(--spring);
+  }
+  .button:active,
+  button:active,
+  .project-link:active,
+  .whatsapp-dock:active {
+    scale: 0.94;
+  }
+  .button::after,
+  .project-link::after {
+    transition: translate var(--hover) var(--spring);
+  }
+  .project-tech li,
+  .stack-tags span {
+    transition-delay: 0s;
+  }
+  .preview-dialog::backdrop {
+    animation: dim 0.32s ease-out;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not(.paused) :is(.button, .project-actions a:first-child, .gallery-filter button):hover::before {
+    transform: translateX(120%);
+    transition: transform 0.65s ease;
+  }
+  html:not(.paused)
+    :is(
+      .button,
+      button,
+      .project-actions a,
+      nav a,
+      .whatsapp-dock,
+      .github-repo,
+      .project-tech li,
+      .stack-tags span
+    ):hover {
+    translate: 0 -3px;
+  }
+  html:not(.paused) :is(.button, .project-link):hover::after {
+    translate: 2px -2px;
+  }
+  html:not(.paused) .brand:hover span {
+    rotate: 100deg;
+  }
+  .project
+    :is(.demo, .desktop-device, .phone, .eb-preview, .apple-lab, .embed-editor):is(
+      :hover,
+      :focus-within
+    ) {
+    border-color: var(--accent);
+    box-shadow: 0 14px 54px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .github-repo:hover {
+    border-color: var(--action);
+  }
+}
+@keyframes nebula {
+  to {
+    transform: translate3d(-42vw, 35vh, 0) scale(1.24);
+    opacity: 0.56;
+  }
+}
+@keyframes float {
+  from {
+    transform: translateY(-1.6%) rotate(-1deg);
+  }
+  to {
+    transform: translateY(2%) rotate(1.5deg);
+  }
+}
+@keyframes moon {
+  from {
+    transform: rotate(-45deg) translateX(1260%) rotate(45deg);
+  }
+  to {
+    transform: rotate(315deg) translateX(1260%) rotate(-315deg);
+  }
+}
+@keyframes guide {
+  50% {
+    transform: translateY(4px);
+  }
+}
+@keyframes beacon {
+  0% {
+    box-shadow: 0 0 0 0 #cde9bb80;
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress i {
+    position: relative;
+  }
+  .progress i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    animation: signal 3s linear infinite;
+  }
+  .progress i {
+    overflow: hidden;
+  }
+}
+@keyframes signal {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
 }

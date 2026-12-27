@@ -68,6 +68,7 @@
           <button class="button primary" id="advance">Avançar etapa →</button>
           <output id="step" aria-live="polite"></output>
         </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
         <ol class="flow">
           <li>
             <h2 data-en="Opened in Discord">Abertura no Discord</h2>
@@ -110,8 +111,12 @@
         </ol>
       </section>
     </main>
+    <button type="button" id="quick-motion" aria-label="Pausar animação">
+      <span aria-hidden="true"></span>
+    </button>
     <footer>
       <span>Miguel · <a href="https://github.com/mingauzx">GitHub</a></span>
+
       <button id="motion">Pausar animação</button>
       <a href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a>
     </footer>

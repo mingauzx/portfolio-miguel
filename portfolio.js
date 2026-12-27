@@ -210,7 +210,7 @@ themeToggle.addEventListener("click", () => {
 
 function setupHome() {
   const slider = document.getElementById("apple-cuts");
-  function drawApple() {
+  function drawApple(event) {
     const n = Number(slider.value);
     const step = 75 / n;
     const edge = step * (n === 1 ? 1 : 0.82);
@@ -231,6 +231,7 @@ function setupHome() {
           const x = i * step,
             y = j * step,
             z = k * step;
+          faces.push('<g data-layer="' + (i + j + k) + '">');
           const point = (a, b, c) => project(x + a * edge, y + b * edge, z + c * edge);
           face(
             [point(0, 1, 0), point(1, 1, 0), point(1, 1, 1), point(0, 1, 1)],
@@ -244,6 +245,7 @@ function setupHome() {
             [point(0, 0, 1), point(1, 0, 1), point(1, 1, 1), point(0, 1, 1)],
             k === n - 1 ? "#adc58a" : "#eee5b5",
           );
+          faces.push("</g>");
         }
       }
     }
@@ -251,6 +253,20 @@ function setupHome() {
     document.getElementById("cut-count").value = n;
     document.getElementById("pieces").textContent = n ** 3;
     document.getElementById("surface").textContent = 24 * n + " cm²";
+    if (event) {
+      document.querySelectorAll("#apple-model g").forEach((cube) => {
+        play(
+          cube,
+          [
+            { transform: "translateY(-10px) scale(.75)", opacity: 0.45 },
+            { transform: "none", opacity: 1 },
+          ],
+          effects.response,
+          Number(cube.dataset.layer) * 18,
+        );
+      });
+      document.querySelectorAll("#pieces,#surface,#cut-count").forEach(pop);
+    }
   }
   slider.addEventListener("input", drawApple);
   drawApple();
@@ -260,9 +276,20 @@ function setupHome() {
   function updateEmbed() {
     embedResult.textContent = embedTitle.value.trim() || embedTitle.placeholder;
   }
-  embedTitle.addEventListener("input", updateEmbed);
+  embedTitle.addEventListener("input", () => {
+    updateEmbed();
+    play(
+      embedResult,
+      [
+        { transform: "translateX(-5px)", opacity: 0.72 },
+        { transform: "none", opacity: 1 },
+      ],
+      170,
+    );
+  });
   document.getElementById("embed-color").addEventListener("input", (event) => {
     embedResult.parentElement.style.borderColor = event.target.value;
+    pop(embedResult.parentElement);
   });
   const demoWeeks = [
     [3, 4, 6, 5, 7, 6, 4],
@@ -276,7 +303,15 @@ function setupHome() {
   function showWeek(index) {
     const counts = demoWeeks[index];
     demoTotal.textContent = counts.reduce((total, count) => total + count, 0);
-    demoBars.forEach((bar, day) => bar.style.setProperty("--height", (counts[day] / 8) * 100 + "%"));
+    demoBars.forEach((bar, day) => {
+      const from = bar.style.transform;
+      const to = "scaleY(" + counts[day] / 8 + ")";
+      bar.style.transform = to;
+      if (from)
+        play(bar, [{ transform: from }, { transform: to }], effects.response, day * effects.barDelay);
+    });
+    if (demoTotal.dataset.ready) pop(demoTotal);
+    demoTotal.dataset.ready = "true";
     weekButtons.forEach((button, week) => button.setAttribute("aria-pressed", String(week === index)));
   }
 
@@ -292,12 +327,15 @@ function setupHome() {
           for (const entry of entries) {
             const frame = entry.target;
             const viewport = frame.querySelector("iframe");
-            frame.style.setProperty("--preview-scale", entry.contentRect.width / viewport.offsetWidth);
+            frame.style.setProperty(
+              "--preview-scale",
+              entry.contentRect.width / (viewport.offsetWidth || 1),
+            );
           }
         })
       : null;
   for (const frame of document.querySelectorAll(".preview")) {
-    if (frame.querySelector("iframe")) previewObserver?.observe(frame);
+    if (frame.querySelector("iframe") && frame.clientWidth) previewObserver?.observe(frame);
   }
 
   const sectionLinks = document.querySelectorAll("header nav a");
@@ -348,6 +386,7 @@ function setupHome() {
       b.dataset.device = device;
       b.addEventListener("click", () => {
         dialog.dataset.device = device;
+        pop(frame);
         syncDevice();
       });
       deviceBar.append(b);
@@ -385,6 +424,7 @@ function setupHome() {
         link.href = live;
         link.textContent = en ? "Open original website" : "Abrir site original";
         dialog.showModal();
+        enter(dialog);
       });
       actions.append(btn);
     }
@@ -406,7 +446,9 @@ function setupHome() {
     filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
     published.forEach((card) => {
       const type = card.id === "projeto-cgex" || card.id === "projeto-quimica" ? "tools" : "web";
+      const wasHidden = card.hidden;
       card.hidden = filter !== "all" && type !== filter;
+      if (wasHidden && !card.hidden) enter(card);
     });
   }
   filters.forEach((b) => b.addEventListener("click", () => filterProjects(b.dataset.filter)));
@@ -496,7 +538,7 @@ function setupHome() {
 
 const root = document.documentElement;
 const isCase = document.body.classList.contains("case");
-const translateHome = isCase ? null : setupHome();
+
 const english = () => root.lang === "en";
 const localize = (pt, en) => (english() ? en : pt);
 const labels = Array.from(document.querySelectorAll("[data-en]"), (el) => [el, el.textContent]);
@@ -561,6 +603,7 @@ function setLanguage(language) {
   motionLabel();
 }
 function showStep() {
+  document.querySelector(".progress i").style.transform = "scaleX(" + (stage + 1) / steps.length + ")";
   steps.forEach((item, i) => {
     if (stage === i) item.setAttribute("aria-current", "step");
     else item.removeAttribute("aria-current");
@@ -575,6 +618,8 @@ function showStep() {
 document.querySelector("#advance")?.addEventListener("click", () => {
   stage = (stage + 1) % steps.length;
   showStep();
+  pop(document.querySelector("#step"));
+  pop(steps[stage].querySelector(".sample"));
 });
 languageButtons.forEach((btn) =>
   btn.addEventListener("click", () => {
@@ -582,12 +627,14 @@ languageButtons.forEach((btn) =>
     remember("portfolio-miguel-language", root.lang);
   }),
 );
-setLanguage(readPref("portfolio-miguel-language") === "en" ? "en" : "pt-BR");
 
 function toggleMenu(open) {
   menu.setAttribute("aria-expanded", open);
   document.querySelector("nav").classList.toggle("open", open);
-  if (open) document.querySelector("nav a").focus();
+  if (open) {
+    enter(document.querySelector("nav"));
+    document.querySelector("nav a").focus();
+  }
   menu.textContent = open ? "×" : "☰";
 }
 menu.onclick = () => toggleMenu(menu.getAttribute("aria-expanded") !== "true");
@@ -607,6 +654,7 @@ async function copyContact(value) {
   try {
     await navigator.clipboard.writeText(value);
     feedback.textContent = localize("Copiado!", "Copied!");
+    pop(feedback);
     notice = setTimeout(() => (feedback.textContent = ""), 2500);
   } catch {
     const field = document.createElement("input");
@@ -624,54 +672,161 @@ document
   .querySelector("#message")
   ?.addEventListener("click", () => copyContact(contact.searchParams.get("text")));
 
-function motionLabel() {
-  root.classList.toggle("paused", paused);
-  motion.setAttribute("aria-pressed", paused);
-  motion.textContent = paused
-    ? localize("Retomar animação", "Resume animation")
-    : localize("Pausar animação", "Pause animation");
-}
+// Ajustes em px, graus e milissegundos. Velocidade das estrelas em px/s.
+const effects = {
+  fps: 30,
+  drift: 6,
+  twinkle: 1.55,
+  parallax: 17,
+  scroll: 0.055,
+  tilt: 3.5,
+  reveal: 760,
+  stagger: 85,
+  response: 380,
+  barDelay: 36,
+};
+const quick = document.querySelector("#quick-motion");
+const running = new Map();
 const sky = document.querySelector("#sky");
 const ctx = sky.getContext("2d");
+const space = document.querySelector(".space");
+const pointer = { x: 0, y: 0 };
 let stars,
   frame,
-  last = 0;
+  last = 0,
+  time = 0,
+  x = 0,
+  y = 0,
+  offset = scrollY;
+let tilted = null;
+const ease = "cubic-bezier(.18,.82,.25,1)";
+
+// Os valores finais já estão no DOM. Interromper um efeito nunca perde o resultado.
+function play(el, frames, duration = effects.response, delay = 0) {
+  if (!el || paused || !el.animate) return;
+  running.get(el)?.cancel();
+  const animation = el.animate(frames, { duration, delay, easing: ease, fill: "backwards" });
+  running.set(el, animation);
+  animation.onfinish = animation.oncancel = () => {
+    if (running.get(el) === animation) running.delete(el);
+  };
+}
+function pop(el) {
+  play(el, [
+    { transform: "translateY(7px) scale(.92)", opacity: 0.45 },
+    { transform: "translateY(-2px) scale(1.04)", opacity: 1 },
+    { transform: "none", opacity: 1 },
+  ]);
+}
+function enter(el, index = 0) {
+  const heading = el.matches("h1,h2,h3,.handle");
+  const start = { opacity: 0, transform: "translateY(30px) scale(.975)" };
+  const end = { opacity: 1, transform: "none" };
+  if (heading) {
+    start.clipPath = "inset(0 0 94% 0)";
+    end.clipPath = "inset(-20% -10%)";
+  }
+  play(el, [start, end], effects.reveal, index * effects.stagger);
+}
+function observeSections() {
+  if (!window.IntersectionObserver) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const block = entry.target;
+        observer.unobserve(block);
+        if (
+          block.matches(
+            ".project-copy,.hero-copy,.intro,.section-heading,.contact,.bento-intro,.about-focus,.learning,.flow",
+          )
+        ) {
+          [...block.children].forEach((el, i) => enter(el, Math.min(i, 4)));
+        } else enter(block);
+      }
+    },
+    { rootMargin: "0px 0px -4% 0px" },
+  );
+  document
+    .querySelectorAll(
+      ".hero-copy,.space,.section-heading,.gallery-filter,.project-copy,.project-art,.apple-lab,#em-desenvolvimento>h2,.bento-intro,.about-focus,.bento-school,.bento-stack,#tecnologias>h2,.learning,.github-feed,.contact,.intro,#flow-title,.steps,.flow,footer",
+    )
+    .forEach((el) => observer.observe(el));
+}
+function motionLabel() {
+  root.classList.toggle("paused", paused);
+  const label = paused
+    ? localize("Retomar animação", "Resume animation")
+    : localize("Pausar animação", "Pause animation");
+  motion.textContent = label;
+  quick.title = label;
+  quick.setAttribute("aria-label", label);
+  for (const b of [motion, quick]) b.setAttribute("aria-pressed", paused);
+}
 function resizeSky() {
   sky.width = innerWidth;
   sky.height = innerHeight;
-  stars = Array.from({ length: Math.min(440, (innerWidth * innerHeight) / 3200) }, () => [
-    Math.random() * innerWidth,
-    Math.random() * innerHeight,
-    Math.random() ** 3 * 1.2 + 0.4,
-  ]);
+  stars = Array.from({ length: Math.min(520, Math.ceil((innerWidth * innerHeight) / 2500)) }, () => ({
+    x: Math.random() * sky.width,
+    y: Math.random() * sky.height,
+    depth: 0.35 + Math.random() ** 2 * 1.35,
+    phase: Math.random() * Math.PI * 2,
+  }));
   paint(0);
 }
 function paint(dt) {
+  time += dt / 1000;
+  const blend = 1 - Math.exp(-dt / 160);
+  x += (pointer.x - x) * blend;
+  y += (pointer.y - y) * blend;
+  offset += (scrollY - offset) * blend;
   ctx.clearRect(0, 0, sky.width, sky.height);
   ctx.fillStyle = root.dataset.theme === "light" ? "#554f41" : "#fffaf0";
-  for (const star of stars) {
-    star[1] = (star[1] + dt * 0.004 * star[2]) % sky.height;
-    ctx.globalAlpha = star[2] * 0.46;
-    ctx.fillRect(star[0], star[1], star[2], star[2]);
+  for (const s of stars) {
+    const d = s.depth;
+    const sx = s.x + (x * effects.parallax + time * effects.drift * 0.32) * d;
+    const sy = s.y + (y * effects.parallax + time * effects.drift - offset * effects.scroll) * d;
+    ctx.globalAlpha = d * (0.35 + 0.2 * Math.sin(s.phase + time * effects.twinkle * d));
+    ctx.fillRect(
+      ((sx % sky.width) + sky.width) % sky.width,
+      ((sy % sky.height) + sky.height) % sky.height,
+      d,
+      d,
+    );
+  }
+  if (space && offset < innerHeight * 1.6) {
+    space.style.translate = -x * 8 + "px " + (-y * 8 + offset * 0.042) + "px";
   }
 }
 function tick(now) {
-  if (now - last >= 40) {
+  if (now - last >= 1000 / effects.fps - 1) {
     paint(Math.min(now - last, 80));
     last = now;
   }
   frame = requestAnimationFrame(tick);
 }
+function resetTilt() {
+  if (tilted) tilted.style.removeProperty("transform");
+  tilted = null;
+}
 function syncMotion() {
   cancelAnimationFrame(frame);
   motionLabel();
-  if (!paused && !document.hidden) frame = requestAnimationFrame(tick);
+  if (paused) {
+    running.forEach((a) => a.cancel());
+    running.clear();
+    resetTilt();
+  } else if (!document.hidden) {
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
 }
-motion.onclick = () => {
+function toggleMotion() {
   paused = !paused;
   remember("portfolio-pause", paused ? "yes" : "no");
   syncMotion();
-};
+}
+quick.onclick = motion.onclick = toggleMotion;
 reduced.addEventListener("change", () => {
   paused = reduced.matches || readPref("portfolio-pause") === "yes";
   syncMotion();
@@ -679,10 +834,45 @@ reduced.addEventListener("change", () => {
 themeToggle.addEventListener("click", () => paint(0));
 document.addEventListener("visibilitychange", syncMotion);
 window.addEventListener("resize", resizeSky);
+window.addEventListener(
+  "pointermove",
+  (e) => {
+    if (paused || e.pointerType !== "mouse") return;
+    pointer.x = (e.clientX / innerWidth) * 2 - 1;
+    pointer.y = (e.clientY / innerHeight) * 2 - 1;
+  },
+  { passive: true },
+);
+document.documentElement.addEventListener("pointerleave", () => {
+  pointer.x = pointer.y = 0;
+  resetTilt();
+});
+document
+  .querySelectorAll(".demo,.desktop-device,.phone,.eb-preview,.flow li,.learning article")
+  .forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (paused || event.pointerType !== "mouse") return;
+      if (tilted !== card) resetTilt();
+      tilted = card;
+      const box = card.getBoundingClientRect();
+      const dx = ((event.clientX - box.left) / box.width - 0.5) * 2 * effects.tilt;
+      const dy = ((event.clientY - box.top) / box.height - 0.5) * 2 * effects.tilt;
+      card.style.transform = "perspective(950px) rotateX(" + -dy + "deg) rotateY(" + dx + "deg)";
+    });
+    card.addEventListener("pointerleave", resetTilt);
+  });
+document.querySelectorAll("details").forEach((item) =>
+  item.addEventListener("toggle", () => {
+    if (item.open) [...item.children].slice(1).forEach((el, i) => enter(el, i));
+  }),
+);
+const translateHome = isCase ? null : setupHome();
+setLanguage(readPref("portfolio-miguel-language") === "en" ? "en" : "pt-BR");
 resizeSky();
 syncMotion();
+observeSections();
 
-// Render the illustration once. Only the small background stars move.
+// A textura do planeta é desenhada uma vez. O CSS move o canvas.
 function drawPlanet(canvas) {
   const g = canvas.getContext("2d");
   g.translate(600, 450);

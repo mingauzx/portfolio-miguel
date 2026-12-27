@@ -1,83 +1,142 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010">
-<meta name="description" content="Conheça o fluxo de atendimento do bot e do painel da CGEx, projeto de Miguel.">
-<link rel="icon" href="https://avatars.githubusercontent.com/u/220235344?v=4&amp;s=64">
-<title>CGEx — Portfólio de Miguel</title>
-<style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:auto;width:min(1080px,calc(100% - 36px));background:#101010;color:#f8f6f1;font:1rem/1.6 system-ui,sans-serif}
-a{color:inherit;text-underline-offset:4px}
-header,footer{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 0}
-header{border-bottom:1px solid #444}
-footer{border-top:1px solid #444;margin-top:44px}
-h1,h2,p{margin:0}
-h1{font:500 clamp(3.8rem,12vw,8.5rem)/1 Georgia,serif;letter-spacing:-.08em}
-h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.15}
-.intro{padding:clamp(36px,8vw,90px) 0 30px}
-.intro p{max-width:62ch;margin-top:16px;color:#c8c6c0}
-.label,.status{font-size:.78rem;color:#f7b4b9}
-.flow{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;margin:16px 0}
-.flow li{counter-increment:step;display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid #46423f;border-radius:17px;background:#1a1918}
-.flow li::before{content:"0" counter(step);font:700 1rem monospace;color:#f7b4b9}
-.flow p{color:#c8c6c0}
-.sample{margin-top:auto;padding:12px 14px;border-left:2px solid #c9757d;background:#282323;display:grid;gap:4px}
-button{padding:7px 11px;border:1px solid #666;border-radius:20px;background:#212121;color:inherit;cursor:pointer}
-button[aria-pressed=true]{background:#f8f6f1;color:#101010}
-:focus-visible{outline:2px solid #f7b4b9;outline-offset:4px}
-@media(max-width:750px){.flow{grid-template-columns:1fr}}
-.whatsapp-dock{position:fixed;z-index:8;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 17px;border:1px solid #b8c8b4;border-radius:99px;background:#e1ecdb;color:#1e3327;font:650 .9rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 24px #0005}
-.whatsapp-dock svg{width:21px;height:21px;flex:none}.whatsapp-dock:focus-visible{outline:3px solid #94dbaa;outline-offset:4px}
-footer{margin-bottom:80px}html{scroll-padding-bottom:80px}
-@media(max-width:600px){.whatsapp-dock{padding:0;justify-content:center;width:48px;min-height:48px}.whatsapp-dock span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.whatsapp-dock{transition:background .2s,transform .2s}.whatsapp-dock:hover{transform:translateY(-3px);background:#f4ffed}}
-.intro{border-bottom:1px solid #49443f;margin-bottom:30px;background:radial-gradient(ellipse at 18% 0%,#ba80801a,transparent 65%)}.flow li{border-top:2px solid #b38286;background:linear-gradient(155deg,#292322,#191817)}.flow{gap:18px}.sample{border-radius:0 8px 8px 0}
-</style>
-</head>
-<body>
-<header><a href="./#projetos" data-en="← Back to projects">← Voltar aos projetos</a><div><button type="button" lang="pt-BR" aria-pressed="true">PT-BR</button> <button type="button" lang="en" aria-pressed="false">EN</button></div></header>
-<main>
-<div class="intro">
-  <span class="label" data-en="Discord bot and web dashboard">Bot para Discord e painel web</span>
-  <h1>CGEx</h1>
-  <p data-en="I implemented member verification and brought tickets, support history, and weekly metrics into one dashboard. This example follows a ticket from Discord to the dashboard.">Implementei a verificação de membros e reuni tickets, histórico e métricas semanais em um painel. O exemplo abaixo acompanha um ticket do Discord até o painel.</p>
-</div>
-<section aria-labelledby="flow-title">
-  <h2 id="flow-title" data-en="A ticket from start to finish">Um atendimento do início ao fim</h2>
-  <p class="label" data-en="Demo with sample data">Demonstração com dados fictícios</p>
-  <ol class="flow">
-    <li><h2 data-en="Opened in Discord">Abertura no Discord</h2><p data-en="A member opens a ticket in the support panel. The bot creates a channel for the request.">O membro abre um ticket no painel de atendimento. O bot cria um canal para a solicitação.</p><div class="sample"><strong>#1042 · #ticket-1042</strong><span class="status" data-en="Open">Aberto</span></div></li>
-    <li><h2 data-en="Handled by the team">Atendimento pela equipe</h2><p data-en="The team reviews the request in Discord. The dashboard brings active tickets together so the team can follow their progress.">A equipe analisa o pedido no Discord. O painel reúne os tickets para que a equipe acompanhe o andamento.</p><div class="sample"><strong>#1042</strong><span class="status" data-en="In progress">Em atendimento</span></div></li>
-    <li><h2 data-en="Closed and recorded">Encerramento e histórico</h2><p data-en="The closed ticket appears in the support history with the reason for closing it. Weekly metrics summarize support activity.">O ticket encerrado aparece no histórico com o motivo do fechamento. As métricas semanais resumem os atendimentos.</p><div class="sample"><strong>#1042</strong><span class="status" data-en="Closed · Request resolved">Encerrado · Solicitação resolvida</span></div></li>
-  </ol>
-</section>
-</main>
-<footer><span>Miguel</span><a href="https://cgex-control-center-production.up.railway.app/" data-en="Open the CGEx dashboard ↗">Abrir o painel da CGEx ↗</a></footer>
-<a class="whatsapp-dock" target="_blank" rel="noopener" href="https://wa.me/5567992465983?text=Oi%2C%20Miguel!%20Vi%20o%20estudo%20de%20caso%20da%20CGEx%20e%20queria%20conversar%20sobre%20um%20bot%20ou%20painel." aria-label="Falar com Miguel pelo WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.8 11.6a8.9 8.9 0 0 1-13 7.9l-4.7 1.2 1.2-4.5A8.9 8.9 0 1 1 20.8 11.6Z"/><path d="M8.7 7.1c.4-.1.6.2.8.7l.7 1.5c.2.4-.4.9-.7 1.3.7 1.5 2.1 2.8 3.8 3.5l.9-1.1c.2-.2.5-.2.8-.1l1.9 1c.3.2.2.7 0 1.1-.4.9-1.3 1.3-2.4 1.1-3.6-.7-7-4.1-7.3-6.7-.1-.9.4-2.1 1.5-2.3Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
-<script>
-const labels = Array.from(document.querySelectorAll('[data-en]'), element => [element, element.textContent]);
-const buttons = document.querySelectorAll('header button');
-const key = 'portfolio-miguel-language';
-function setLanguage(language) {
-  document.documentElement.lang = language;
-    const dock = document.querySelector('.whatsapp-dock');
-    dock.href = 'https://wa.me/5567992465983?text=' + encodeURIComponent(language === 'en' ? "Hi Miguel! I saw the CGEx case study and would like to discuss a bot or dashboard." : "Oi, Miguel! Vi o estudo de caso da CGEx e queria conversar sobre um bot ou painel.");
-    dock.setAttribute('aria-label', language === 'en' ? 'Message Miguel on WhatsApp' : 'Falar com Miguel pelo WhatsApp');
-  document.title = language === 'en' ? 'CGEx — Miguel’s Portfolio' : 'CGEx — Portfólio de Miguel';
-  for (const [element, original] of labels) element.textContent = language === 'en' ? element.dataset.en : original;
-  for (const button of buttons) button.setAttribute('aria-pressed', String(button.lang === language));
-}
-try { setLanguage(localStorage.getItem(key) === 'en' ? 'en' : 'pt-BR'); } catch {}
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    setLanguage(button.lang);
-    try { localStorage.setItem(key, button.lang); } catch {}
-  });
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101010" />
+    <meta
+      name="description"
+      content="Conheça o fluxo de atendimento do bot e do painel da CGEx, projeto de Miguel."
+    />
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/220235344?v=4&amp;s=64" />
+    <title>CGEx — Portfólio de Miguel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body id="top" class="case">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <a class="skip" href="#main" data-en="Skip to content">Pular para o conteúdo</a>
+    <header>
+      <a class="brand" href="./#top"><span aria-hidden="true">✶</span> miguel.</a>
+      <nav id="nav">
+        <a href="./#projetos" data-text="projects">Projetos</a>
+        <a href="./#em-desenvolvimento" data-text="wip">Em desenvolvimento</a>
+        <a href="./#sobre" data-text="about">Sobre mim</a>
+        <a href="./#tecnologias" data-text="skills">Estudos</a>
+        <a href="./cgex.html" aria-current="page">CGEx</a>
+      </nav>
+      <div class="header-controls">
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Alternar tema"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">☼</span>
+        </button>
+        <div class="languages" role="group" aria-label="Idioma">
+          <button type="button" data-language="pt-BR" lang="pt-BR" aria-pressed="true">PT-BR</button>
+          <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button primary" href="./#contato"><span data-text="contact">Contato</span></a>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+      </div>
+      <div class="reading-track" aria-hidden="true"><i></i></div>
+    </header>
+    <main id="main">
+      <a class="back" href="./#projetos" data-en="← Back to projects">← Voltar aos projetos</a>
+      <div class="intro">
+        <span class="label" data-en="Discord bot and web dashboard">Bot para Discord e painel web</span>
+        <h1>CGEx</h1>
+        <p
+          data-en="I implemented member verification and brought tickets, support history, and weekly metrics into one dashboard. This example follows a ticket from Discord to the dashboard."
+        >
+          Implementei a verificação de membros e reuni tickets, histórico e métricas semanais em um
+          painel. O exemplo abaixo acompanha um ticket do Discord até o painel.
+        </p>
+        <a
+          class="button primary"
+          href="https://cgex-control-center-production.up.railway.app/"
+          data-en="Open the CGEx dashboard"
+          >Abrir o painel da CGEx</a
+        >
+      </div>
+      <section aria-labelledby="flow-title">
+        <h2 id="flow-title" data-en="A ticket from start to finish">Um atendimento do início ao fim</h2>
+        <p class="label" data-en="Demo with sample data">Demonstração com dados fictícios</p>
+        <div class="steps">
+          <button class="button primary" id="advance">Avançar etapa →</button>
+          <output id="step" aria-live="polite"></output>
+        </div>
+        <ol class="flow">
+          <li>
+            <h2 data-en="Opened in Discord">Abertura no Discord</h2>
+            <p
+              data-en="A member opens a ticket in the support panel. The bot creates a channel for the request."
+            >
+              O membro abre um ticket no painel de atendimento. O bot cria um canal para a solicitação.
+            </p>
+            <div class="sample">
+              <strong>#1042 · #ticket-1042</strong><span class="status" data-en="Open">Aberto</span>
+            </div>
+          </li>
+          <li>
+            <h2 data-en="Handled by the team">Atendimento pela equipe</h2>
+            <p
+              data-en="The team reviews the request in Discord. The dashboard brings active tickets together so the team can follow their progress."
+            >
+              A equipe analisa o pedido no Discord. O painel reúne os tickets para que a equipe acompanhe
+              o andamento.
+            </p>
+            <div class="sample">
+              <strong>#1042</strong><span class="status" data-en="In progress">Em atendimento</span>
+            </div>
+          </li>
+          <li>
+            <h2 data-en="Closed and recorded">Encerramento e histórico</h2>
+            <p
+              data-en="The closed ticket appears in the support history with the reason for closing it. Weekly metrics summarize support activity."
+            >
+              O ticket encerrado aparece no histórico com o motivo do fechamento. As métricas semanais
+              resumem os atendimentos.
+            </p>
+            <div class="sample">
+              <strong>#1042</strong
+              ><span class="status" data-en="Closed · Request resolved"
+                >Encerrado · Solicitação resolvida</span
+              >
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer>
+      <span>Miguel · <a href="https://github.com/mingauzx">GitHub</a></span>
+      <button id="motion">Pausar animação</button>
+      <a href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a>
+    </footer>
+    <a
+      class="whatsapp-dock"
+      target="_blank"
+      rel="noopener"
+      href="https://wa.me/5567992465983?text=Oi%2C%20Miguel!%20Vi%20o%20estudo%20de%20caso%20da%20CGEx%20e%20queria%20conversar%20sobre%20um%20bot%20ou%20painel."
+      aria-label="Falar com Miguel pelo WhatsApp"
+      ><svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linejoin="round"
+      >
+        <path d="M20.8 11.6a8.9 8.9 0 0 1-13 7.9l-4.7 1.2 1.2-4.5A8.9 8.9 0 1 1 20.8 11.6Z" />
+        <path
+          d="M8.7 7.1c.4-.1.6.2.8.7l.7 1.5c.2.4-.4.9-.7 1.3.7 1.5 2.1 2.8 3.8 3.5l.9-1.1c.2-.2.5-.2.8-.1l1.9 1c.3.2.2.7 0 1.1-.4.9-1.3 1.3-2.4 1.1-3.6-.7-7-4.1-7.3-6.7-.1-.9.4-2.1 1.5-2.3Z"
+          fill="currentColor"
+          stroke="none"
+        /></svg
+      ><span>WhatsApp</span></a
+    >
+    <script src="./portfolio.js" defer></script>
+  </body>
 </html>

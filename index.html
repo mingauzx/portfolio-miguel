@@ -23,11 +23,11 @@
       href="https://avatars.githubusercontent.com/u/220235344?v=4&amp;s=64"
     />
     <link rel="stylesheet" href="./styles.css" />
-      <link rel="stylesheet" href="./redesign.css?v=1" />
+      <link rel="stylesheet" href="./redesign.css?v=2" />
   </head>
   <body id="top">
     <canvas id="sky" aria-hidden="true"></canvas>
-    <a class="skip" href="#main" data-en="Skip to content">Pular para o conteúdo</a>
+    <a class="skip" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Pular para o conteúdo</a>
     <header>
       <a class="brand" href="#top"><span aria-hidden="true">✶</span> miguel.</a>
       <nav id="nav">
@@ -48,7 +48,8 @@
           <span aria-hidden="true">☼</span>
         </button>
         <div class="languages" role="group" aria-label="Idioma">
-          <button type="button" data-language="pt-BR" lang="pt-BR" aria-pressed="true">PT-BR</button>
+          <button type="button" data-language="pt-BR" lang="pt-BR" aria-pressed="true">PT</button>
+          <button type="button" data-language="es" lang="es" aria-pressed="false">ES</button>
           <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
         </div>
         <a class="button primary" href="#contato"><span data-text="contact">Contato</span></a>
@@ -66,7 +67,7 @@
             <a class="button primary" href="#projetos"
               ><span data-text="seeProjects">Explorar projetos</span><span aria-hidden="true">↓</span></a
             >
-            <a class="button" href="#ideia" data-en="Plan a project">Montar projeto</a>
+            <a class="button" href="#ideia" data-en="Plan a project" data-es="Planificar un proyecto">Montar projeto</a>
             <a class="github-shortcut" href="https://github.com/mingauzx">GitHub</a>
           </div>
         </div>
@@ -78,16 +79,16 @@
 
           <button class="launch" aria-haspopup="dialog" aria-controls="mission">
             <span aria-hidden="true">✦</span>
-            <span data-en="Play · Star route">Jogar · Rota estelar</span>
+            <span data-en="Play · Star route" data-es="Jugar · Ruta estelar">Jogar · Rota estelar</span>
           </button>
         </div>
       </section>
       <dialog id="mission" aria-labelledby="mission-title">
         <div class="mission-top">
-          <h2 id="mission-title" data-en="Star route">Rota estelar</h2>
-          <button id="leave" data-en="Close ×">Fechar ×</button>
+          <h2 id="mission-title" data-en="Star route" data-es="Ruta estelar">Rota estelar</h2>
+          <button id="leave" data-en="Close ×" data-es="Cerrar ×">Fechar ×</button>
         </div>
-        <p id="rules" data-en="Tap the five stars to pilot the probe. Find the shortest route.">
+        <p id="rules" data-en="Tap the five stars to pilot the probe. Find the shortest route." data-es="Tocá las cinco estrellas para pilotar la sonda. Encontrá la ruta más corta.">
           Toque nas cinco estrelas para pilotar a sonda. Tente fazer o caminho mais curto.
         </p>
         <div id="chart" role="group" aria-describedby="rules">
@@ -104,9 +105,9 @@
 
         <output id="flight" aria-live="polite"></output>
         <div class="mission-top">
-          <button id="undo" data-en="Undo">Desfazer</button>
+          <button id="undo" data-en="Undo" data-es="Deshacer">Desfazer</button>
           <button id="game-motion">Pausar</button>
-          <button class="button" id="restart" data-en="Restart">Reiniciar</button>
+          <button class="button" id="restart" data-en="Restart" data-es="Reiniciar">Reiniciar</button>
         </div>
         <button hidden id="next-map" class="button primary"></button>
         <a hidden id="discovery"></a>
@@ -758,27 +759,27 @@
         >
       </section>
       <section id="ideia">
-        <h2 data-en="What would you like to build?">O que você quer criar?</h2>
-        <p data-en="Choose a project and its features. You can review the message before sending it.">
+        <h2 data-en="What would you like to build?" data-es="¿Qué te gustaría crear?">O que você quer criar?</h2>
+        <p data-en="Choose a project and its features. You can review the message before sending it." data-es="Elegí un proyecto y sus funciones. Podés revisar el mensaje antes de enviarlo.">
           Escolha o projeto e os recursos. Você pode revisar a mensagem antes de enviar.
         </p>
         <div class="builder">
           <div>
             <fieldset>
-              <legend data-en="01 / Project type">01 / Tipo de projeto</legend>
+              <legend data-en="01 / Project type" data-es="01 / Tipo de proyecto">01 / Tipo de projeto</legend>
               <div id="kinds"></div>
             </fieldset>
             <fieldset>
-              <legend data-en="02 / Choose features">02 / Escolha os recursos</legend>
+              <legend data-en="02 / Choose features" data-es="02 / Elegí las funciones">02 / Escolha os recursos</legend>
               <div id="options"></div>
             </fieldset>
-            <label for="note" data-en="03 / Tell me about your idea (optional)"
+            <label for="note" data-en="03 / Tell me about your idea (optional)" data-es="03 / Contame tu idea (opcional)"
               >03 / Conte sua ideia (opcional)</label
             >
             <textarea id="note" rows="3" maxlength="400"></textarea>
           </div>
           <div class="draft">
-            <span class="category" data-en="Your message">Sua mensagem</span>
+            <span class="category" data-en="Your message" data-es="Tu mensaje">Sua mensagem</span>
             <p id="summary-text" aria-live="polite"></p>
             <a id="example"></a>
             <div class="actions">
@@ -787,10 +788,10 @@
                 class="button primary"
                 target="_blank"
                 rel="noopener"
-                data-en="Open WhatsApp"
+                data-en="Open WhatsApp" data-es="Abrir WhatsApp"
                 >Abrir WhatsApp</a
               >
-              <button class="button" id="copy-idea" data-en="Copy message">Copiar mensagem</button>
+              <button class="button" id="copy-idea" data-en="Copy message" data-es="Copiar mensaje">Copiar mensagem</button>
             </div>
             <div id="idea-feedback" role="status"></div>
           </div>
@@ -801,10 +802,10 @@
         <p data-text="contactCopy">Tem um projeto em mente? Me chama.</p>
         <strong class="handle">@mingauzx</strong>
         <div class="actions">
-          <button class="button primary" id="number" data-en="Copy WhatsApp number">
+          <button class="button primary" id="number" data-en="Copy WhatsApp number" data-es="Copiar número de WhatsApp">
             Copiar WhatsApp
           </button>
-          <button class="button" id="message" data-en="Copy message">Copiar mensagem pronta</button>
+          <button class="button" id="message" data-en="Copy message" data-es="Copiar mensaje">Copiar mensagem pronta</button>
         </div>
         <div id="feedback" role="status"></div>
         <div class="actions">
@@ -828,7 +829,7 @@
       <span>Miguel · <a href="https://github.com/mingauzx">GitHub</a></span>
 
       <button id="motion">Pausar animação</button>
-      <a href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a>
+      <a href="#top" data-en="Back to top ↑" data-es="Volver arriba ↑">Voltar ao topo ↑</a>
     </footer>
     <a
       class="whatsapp-dock"
@@ -852,7 +853,7 @@
         /></svg
       ><span>WhatsApp</span></a
     >
-    <script src="./portfolio.js" defer></script>
+    <script src="./portfolio.js?v=3" defer></script>
       <script src="./redesign.js?v=1" defer></script>
   </body>
 </html>

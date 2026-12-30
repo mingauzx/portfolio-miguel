@@ -11,11 +11,11 @@
     <link rel="icon" href="https://avatars.githubusercontent.com/u/220235344?v=4&amp;s=64" />
     <title>CGEx — Portfólio de Miguel</title>
     <link rel="stylesheet" href="./styles.css" />
-      <link rel="stylesheet" href="./redesign.css?v=1" />
+      <link rel="stylesheet" href="./redesign.css?v=2" />
   </head>
   <body id="top" class="case">
     <canvas id="sky" aria-hidden="true"></canvas>
-    <a class="skip" href="#main" data-en="Skip to content">Pular para o conteúdo</a>
+    <a class="skip" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Pular para o conteúdo</a>
     <header>
       <a class="brand" href="./#top"><span aria-hidden="true">✶</span> miguel.</a>
       <nav id="nav">
@@ -36,7 +36,8 @@
           <span aria-hidden="true">☼</span>
         </button>
         <div class="languages" role="group" aria-label="Idioma">
-          <button type="button" data-language="pt-BR" lang="pt-BR" aria-pressed="true">PT-BR</button>
+          <button type="button" data-language="pt-BR" lang="pt-BR" aria-pressed="true">PT</button>
+          <button type="button" data-language="es" lang="es" aria-pressed="false">ES</button>
           <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
         </div>
         <a class="button primary" href="./#contato"><span data-text="contact">Contato</span></a>
@@ -45,12 +46,12 @@
       <div class="reading-track" aria-hidden="true"><i></i></div>
     </header>
     <main id="main">
-      <a class="back" href="./#projetos" data-en="← Back to projects">← Voltar aos projetos</a>
+      <a class="back" href="./#projetos" data-en="← Back to projects" data-es="← Volver a los proyectos">← Voltar aos projetos</a>
       <div class="intro">
-        <span class="label" data-en="Discord bot and web dashboard">Bot para Discord e painel web</span>
+        <span class="label" data-en="Discord bot and web dashboard" data-es="Bot de Discord y panel web">Bot para Discord e painel web</span>
         <h1>CGEx</h1>
         <p
-          data-en="I implemented member verification and brought tickets, support history, and weekly metrics into one dashboard. This example follows a ticket from Discord to the dashboard."
+          data-en="I implemented member verification and brought tickets, support history, and weekly metrics into one dashboard. This example follows a ticket from Discord to the dashboard." data-es="Implementé la verificación de miembros y reuní los tickets, el historial y las métricas semanales en un panel. Este ejemplo muestra el recorrido de un ticket desde Discord hasta el historial."
         >
           Implementei a verificação de membros e reuni tickets, histórico e métricas semanais em um
           painel. O exemplo abaixo acompanha um ticket do Discord até o painel.
@@ -58,13 +59,13 @@
         <a
           class="button primary"
           href="https://cgex-control-center-production.up.railway.app/"
-          data-en="Open the CGEx dashboard"
+          data-en="Open the CGEx dashboard" data-es="Abrir el panel de la CGEx"
           >Abrir o painel da CGEx</a
         >
       </div>
       <section aria-labelledby="flow-title">
-        <h2 id="flow-title" data-en="A ticket from start to finish">Um atendimento do início ao fim</h2>
-        <p class="label" data-en="Demo with sample data">Demonstração com dados fictícios</p>
+        <h2 id="flow-title" data-en="A ticket from start to finish" data-es="Una solicitud de principio a fin">Um atendimento do início ao fim</h2>
+        <p class="label" data-en="Demo with sample data" data-es="Demostración con datos ficticios">Demonstração com dados fictícios</p>
         <div class="steps">
           <button class="button primary" id="advance">Avançar etapa →</button>
           <output id="step" aria-live="polite"></output>
@@ -72,39 +73,39 @@
         <div class="progress" aria-hidden="true"><i></i></div>
         <ol class="flow">
           <li>
-            <h2 data-en="Opened in Discord">Abertura no Discord</h2>
+            <h2 data-en="Opened in Discord" data-es="Apertura en Discord">Abertura no Discord</h2>
             <p
-              data-en="A member opens a ticket in the support panel. The bot creates a channel for the request."
+              data-en="A member opens a ticket in the support panel. The bot creates a channel for the request." data-es="Un miembro abre un ticket en el panel de soporte. El bot crea un canal para la solicitud."
             >
               O membro abre um ticket no painel de atendimento. O bot cria um canal para a solicitação.
             </p>
             <div class="sample">
-              <strong>#1042 · #ticket-1042</strong><span class="status" data-en="Open">Aberto</span>
+              <strong>#1042 · #ticket-1042</strong><span class="status" data-en="Open" data-es="Abierto">Aberto</span>
             </div>
           </li>
           <li>
-            <h2 data-en="Handled by the team">Atendimento pela equipe</h2>
+            <h2 data-en="Handled by the team" data-es="Atención del equipo">Atendimento pela equipe</h2>
             <p
-              data-en="The team reviews the request in Discord. The dashboard brings active tickets together so the team can follow their progress."
+              data-en="The team reviews the request in Discord. The dashboard brings active tickets together so the team can follow their progress." data-es="El equipo revisa la solicitud en Discord. El panel reúne los tickets activos para que el equipo pueda seguir su progreso."
             >
               A equipe analisa o pedido no Discord. O painel reúne os tickets para que a equipe acompanhe
               o andamento.
             </p>
             <div class="sample">
-              <strong>#1042</strong><span class="status" data-en="In progress">Em atendimento</span>
+              <strong>#1042</strong><span class="status" data-en="In progress" data-es="En curso">Em atendimento</span>
             </div>
           </li>
           <li>
-            <h2 data-en="Closed and recorded">Encerramento e histórico</h2>
+            <h2 data-en="Closed and recorded" data-es="Cierre y registro">Encerramento e histórico</h2>
             <p
-              data-en="The closed ticket appears in the support history with the reason for closing it. Weekly metrics summarize support activity."
+              data-en="The closed ticket appears in the support history with the reason for closing it. Weekly metrics summarize support activity." data-es="El ticket cerrado aparece en el historial de atención con el motivo del cierre. Las métricas semanales resumen la actividad del equipo."
             >
               O ticket encerrado aparece no histórico com o motivo do fechamento. As métricas semanais
               resumem os atendimentos.
             </p>
             <div class="sample">
               <strong>#1042</strong
-              ><span class="status" data-en="Closed · Request resolved"
+              ><span class="status" data-en="Closed · Request resolved" data-es="Cerrado · Solicitud resuelta"
                 >Encerrado · Solicitação resolvida</span
               >
             </div>
@@ -119,7 +120,7 @@
       <span>Miguel · <a href="https://github.com/mingauzx">GitHub</a></span>
 
       <button id="motion">Pausar animação</button>
-      <a href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a>
+      <a href="#top" data-en="Back to top ↑" data-es="Volver arriba ↑">Voltar ao topo ↑</a>
     </footer>
     <a
       class="whatsapp-dock"
@@ -143,7 +144,7 @@
         /></svg
       ><span>WhatsApp</span></a
     >
-    <script src="./portfolio.js" defer></script>
+    <script src="./portfolio.js?v=3" defer></script>
       <script src="./redesign.js?v=1" defer></script>
   </body>
 </html>

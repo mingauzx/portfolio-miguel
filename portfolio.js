@@ -87,6 +87,84 @@ const translations = {
     ebSolution:
       "Perfis, hierarquia e acompanhamento de progressão em uma plataforma em desenvolvimento.",
   },
+  es: {
+    wip: "En desarrollo",
+    ebDescription: "Plataforma para la comunidad de EB do Alpha en Roblox. Reúne perfiles militares, jerarquías, seguimiento del CDP y herramientas de ascenso.",
+    caseStudy: "Ver caso de estudio",
+    about: "Sobre mí",
+    aboutTitle: "Un poco sobre mí",
+    aboutBody: "Soy Miguel, estudiante del curso técnico de Informática en el IFMS de Ponta Porã. Me gusta ver cómo usan lo que creé y escuchar qué les resultó confuso.",
+    focusTitle: "Un cambio a partir de la experiencia de uso",
+    workIntro: "Sitios publicados y herramientas que desarrollé para clientes, escuelas y comunidades de Discord.",
+    chatAction: "Escribime por WhatsApp",
+    roleLabel: "Mi aporte",
+    cgexRole: "Implementé la verificación de miembros en Discord y reuní los tickets, el historial y las métricas semanales en un panel.",
+    revalidaRole: "Diseñé la página de la mentoría y configuré los metadatos y los datos estructurados de la marca para los buscadores.",
+    cemaRole: "Organicé la presentación de la escuela y sus niveles educativos. Los enlaces de inscripción llevan directamente al WhatsApp de la escuela.",
+    title: "Miguel — Portafolio",
+    language: "Idioma",
+    projects: "Proyectos",
+    skills: "Estudios",
+    contact: "Contacto",
+    intro: "miguel.",
+    introLabel: "Desarrollador web · Ponta Porã, Brasil",
+    bio: "Creo sitios web, paneles y bots para comunidades.",
+    seeProjects: "Explorar proyectos",
+    visit: "Abrir proyecto",
+    sourceCode: "Código fuente",
+    privateSource: "Código privado",
+    demoLabel: "Demostración · datos ficticios",
+    demoWeeks: "Semanas",
+    demoMetrics: "Atenciones de la semana",
+    demoTickets: "Tickets recientes",
+    demoOne: "#102 · Verificación · Abierto",
+    demoTwo: "#101 · Atención · Cerrado",
+    client: "Sitio para un cliente",
+    dashboard: "Bot y panel web",
+    school: "Sitio escolar",
+    contactTitle: "¿Hablamos?",
+    contactCopy: "¿Tenés un proyecto en mente? Escribime.",
+    studyTitle: "Estoy profundizando en",
+    story: "En el panel de la CGEx, el gráfico ocupaba tanto espacio que dificultaba la consulta. Pasé las semanas a una lista lateral y configuré el gráfico para mostrar solo el período elegido. Podés probar el cambio acá mismo.",
+    tryWeek: "Probar el panel",
+    lab: "Proyecto escolar interactivo",
+    appleTitle: "Taller de la manzana",
+    cuts: "Divisiones por lado",
+    area: "Área expuesta",
+    pieces: "Trozos",
+    chemRole: "En este trabajo de química en equipo llevamos la cinética a la pantalla. Dividí una manzana representada por un cubo de 2 cm de lado y observá cómo cambia el área en contacto con el aire.",
+    openLab: "Explorar el taller",
+    editEmbed: "Probar el editor de embeds",
+    embedTitle: "Título del mensaje",
+    embedColor: "Color lateral",
+    sampleTitle: "Inscripciones abiertas",
+    sampleBody: "Consultá los detalles en el canal de anuncios.",
+    hire: "Quiero un sitio así",
+    filterAll: "Todos",
+    filterWeb: "Sitios web",
+    filterTools: "Herramientas",
+    aboutKicker: "01 / Quién está detrás",
+    practiceKicker: "02 / En la práctica",
+    studyKicker: "03 / Formación",
+    studyDetail: "Técnico en Informática · Campus Ponta Porã",
+    stackKicker: "04 / Mis herramientas",
+    moreStudies: "Ver estudios",
+    githubTitle: "En mi GitHub",
+    githubIntro: "Proyectos públicos actualizados recientemente en GitHub.",
+    githubLoading: "Cargando proyectos públicos…",
+    githubProfile: "Ver perfil completo",
+    caseDetails: "Detrás del proyecto",
+    challenge: "Objetivo",
+    solution: "Solución",
+    quimicaGoal: "Convertir un concepto abstracto en una experiencia práctica.",
+    quimicaSolution: "Modelo interactivo de superficie de contacto y ejercicios de química.",
+    revalidaGoal: "Presentar una mentoría de manera clara y profesional.",
+    revalidaSolution: "Sitio institucional con contenido organizado, SEO y contacto directo.",
+    cemaGoal: "Facilitar el acceso a la información escolar.",
+    cemaSolution: "Niveles educativos organizados y accesos directos a la inscripción.",
+    ebGoal: "Centralizar las herramientas de una comunidad de Roblox.",
+    ebSolution: "Perfiles, jerarquías y seguimiento del progreso en una plataforma en desarrollo.",
+  },
   en: {
     wip: "In development",
     ebDescription:
@@ -173,6 +251,10 @@ const translations = {
     ebSolution: "Profiles, ranks and progression tracking in a platform under development.",
   },
 };
+function localize(pt, en, es) {
+  const lang = document.documentElement.lang;
+  return lang === "es" ? es : lang === "en" ? en : pt;
+}
 const themeToggle = document.getElementById("theme-toggle");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -182,17 +264,12 @@ function applyTheme(theme) {
   syncThemeLabel();
 }
 function syncThemeLabel() {
-  const en = document.documentElement.lang === "en";
   const light = document.documentElement.dataset.theme === "light";
   themeToggle.setAttribute(
     "aria-label",
-    en
-      ? light
-        ? "Switch to dark theme"
-        : "Switch to light theme"
-      : light
-        ? "Ativar tema escuro"
-        : "Ativar tema claro",
+    light
+      ? localize("Ativar tema escuro", "Switch to dark theme", "Activar tema oscuro")
+      : localize("Ativar tema claro", "Switch to light theme", "Activar tema claro"),
   );
 }
 let savedTheme;
@@ -399,10 +476,9 @@ function setupHome() {
     });
     frame.before(deviceBar);
     function syncDevice() {
-      const en = document.documentElement.lang === "en";
       deviceButtons.forEach((b) => {
         b.textContent =
-          b.dataset.device === "desktop" ? (en ? "Desktop" : "Computador") : en ? "Mobile" : "Celular";
+          b.dataset.device === "desktop" ? (localize("Computador", "Desktop", "Computadora")) : localize("Celular", "Mobile", "Celular");
         b.setAttribute("aria-pressed", String(b.dataset.device === dialog.dataset.device));
       });
     }
@@ -417,17 +493,16 @@ function setupHome() {
       btn.className = "expand-preview";
       buttons.push(btn);
       btn.addEventListener("click", () => {
-        const en = document.documentElement.lang === "en";
         const title = card.querySelector("h3").textContent;
         dialog.querySelector("strong").textContent = title;
-        close.setAttribute("aria-label", en ? "Close preview" : "Fechar prévia");
+        close.setAttribute("aria-label", localize("Fechar prévia", "Close preview", "Cerrar vista previa"));
         frame.title = title;
         frame.src = live;
         dialog.dataset.device = "desktop";
         syncDevice();
         const link = dialog.querySelector("a");
         link.href = live;
-        link.textContent = en ? "Open original website" : "Abrir site original";
+        link.textContent = localize("Abrir site original", "Open original website", "Abrir sitio original");
         dialog.showModal();
         enter(dialog);
       });
@@ -436,7 +511,7 @@ function setupHome() {
     const sync = () =>
       buttons.forEach(
         (b) =>
-          (b.textContent = document.documentElement.lang === "en" ? "Expand preview" : "Ampliar prévia"),
+          (b.textContent = localize("Ampliar prévia", "Expand preview", "Ampliar vista previa")),
       );
     sync();
     new MutationObserver(sync).observe(document.documentElement, {
@@ -464,20 +539,15 @@ function setupHome() {
   let publicRepos = null,
     feedFailed = false;
   function renderFeed() {
-    const en = document.documentElement.lang === "en";
     if (!publicRepos) {
       feed.textContent = feedFailed
-        ? en
-          ? "Live data unavailable. Visit my GitHub profile."
-          : "Dados ao vivo indisponíveis. Acesse meu perfil no GitHub."
-        : en
-          ? "Loading public projects…"
-          : "Carregando projetos públicos…";
+        ? localize("Dados ao vivo indisponíveis. Acesse meu perfil no GitHub.", "Live data unavailable. Visit my GitHub profile.", "Datos no disponibles. Visitá mi perfil de GitHub.")
+        : translations[document.documentElement.lang].githubLoading;
       return;
     }
     feed.replaceChildren();
     if (!publicRepos.length) {
-      feed.textContent = en ? "No public projects found." : "Nenhum projeto público encontrado.";
+      feed.textContent = localize("Nenhum projeto público encontrado.", "No public projects found.", "No se encontraron proyectos públicos.");
       return;
     }
     publicRepos.forEach((repo) => {
@@ -489,11 +559,11 @@ function setupHome() {
       const title = document.createElement("strong");
       title.textContent = repo.name + "";
       const desc = document.createElement("span");
-      desc.textContent = repo.description || (en ? "Public repository" : "Repositório público");
+      desc.textContent = repo.description || (localize("Repositório público", "Public repository", "Repositorio público"));
       const meta = document.createElement("small");
       meta.textContent = [
         repo.language,
-        new Intl.DateTimeFormat(en ? "en-US" : "pt-BR", { dateStyle: "medium" }).format(
+        new Intl.DateTimeFormat(localize("pt-BR", "en-US", "es-PY"), { dateStyle: "medium" }).format(
           new Date(repo.pushed_at),
         ),
       ]
@@ -525,17 +595,18 @@ function setupHome() {
       .querySelector(".gallery-filter")
       .setAttribute(
         "aria-label",
-        document.documentElement.lang === "en" ? "Filter projects" : "Filtrar projetos",
+        localize("Filtrar projetos", "Filter projects", "Filtrar proyectos"),
       );
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  return function translateHome(copy, language) {
+  return function translateHome(copy) {
     embedTitle.placeholder = copy.sampleTitle;
     updateEmbed();
-    const inquiry =
-      language === "en"
-        ? "Hi Miguel! I saw Estação Revalida in your portfolio and would like to discuss a website."
-        : "Oi, Miguel! Vi o projeto Estação Revalida no seu portfólio e queria conversar sobre um site.";
+    const inquiry = localize(
+      "Oi, Miguel! Vi o projeto Estação Revalida no seu portfólio e queria conversar sobre um site.",
+      "Hi Miguel! I saw Estação Revalida in your portfolio and would like to discuss a website.",
+      "¡Hola, Miguel! Vi el proyecto Estação Revalida en tu portafolio y me gustaría hablar sobre un sitio web.",
+    );
     document.getElementById("hire-revalida").href =
       "https://wa.me/5567992465983?text=" + encodeURIComponent(inquiry);
   };
@@ -544,8 +615,7 @@ function setupHome() {
 const root = document.documentElement;
 const isCase = document.body.classList.contains("case");
 
-const english = () => root.lang === "en";
-const localize = (pt, en) => (english() ? en : pt);
+
 const labels = Array.from(document.querySelectorAll("[data-en]"), (el) => [el, el.textContent]);
 const dock = document.querySelector(".whatsapp-dock");
 const contact = new URL(dock.href);
@@ -575,16 +645,23 @@ function remember(key, value) {
 }
 function setLanguage(language) {
   root.lang = language;
+  menu.setAttribute("aria-label", localize("Menu", "Menu", "Menú"));
   const copy = translations[language];
   document.title = isCase
-    ? localize("CGEx — Portfólio de Miguel", "CGEx — Miguel’s Portfolio")
+    ? localize("CGEx — Portfólio de Miguel", "CGEx — Miguel’s Portfolio", "CGEx — Portafolio de Miguel")
     : copy.title;
   document.querySelector(".languages").setAttribute("aria-label", copy.language);
   for (const el of document.querySelectorAll("[data-text]")) {
     if (el.dataset.text !== "githubLoading") el.textContent = copy[el.dataset.text];
   }
-  for (const [el, pt] of labels) el.textContent = localize(pt, el.dataset.en);
+  for (const [el, pt] of labels) el.textContent = localize(pt, el.dataset.en, el.dataset.es);
   for (const btn of languageButtons) btn.setAttribute("aria-pressed", btn.dataset.language === language);
+  for (const link of document.querySelectorAll('a[href^="./"], a[data-page-link]')) {
+    if (!link.dataset.pageLink) link.dataset.pageLink = link.getAttribute("href");
+    const url = new URL(link.dataset.pageLink, location.href);
+    url.searchParams.set("lang", language);
+    link.href = url.href;
+  }
   contact.searchParams.set(
     "text",
     localize(
@@ -592,17 +669,22 @@ function setLanguage(language) {
       isCase
         ? "Hi Miguel! I saw the CGEx case study and would like to discuss a bot or dashboard."
         : "Hi Miguel! I saw your portfolio and would like to discuss a project.",
+      isCase
+        ? "¡Hola, Miguel! Vi el caso de la CGEx y me gustaría hablar sobre un bot o un panel."
+        : "¡Hola, Miguel! Vi tu portafolio y me gustaría hablar sobre un proyecto.",
     ),
   );
   dock.href = contact.href;
   dock.setAttribute(
     "aria-label",
-    localize("Falar com Miguel pelo WhatsApp", "Message Miguel on WhatsApp"),
+    localize("Falar com Miguel pelo WhatsApp", "Message Miguel on WhatsApp", "Escribile a Miguel por WhatsApp"),
   );
   if (!isCase) {
     document.querySelector("#contact-whatsapp").href = dock.href;
     feedback.textContent = "";
-    translateHome(copy, language);
+    translateHome(copy);
+    const cema = document.querySelector('#projeto-cema iframe');
+    if (cema) cema.title = localize("CEMA no celular", "CEMA on mobile", "CEMA en el celular");
   } else showStep();
   syncThemeLabel();
   motionLabel();
@@ -617,8 +699,8 @@ function showStep() {
     stage + 1 + " / " + steps.length + " · " + steps[stage].querySelector(".status").textContent;
   document.querySelector("#advance").textContent =
     stage === steps.length - 1
-      ? localize("Reiniciar", "Restart")
-      : localize("Avançar etapa →", "Next step →");
+      ? localize("Reiniciar", "Restart", "Reiniciar")
+      : localize("Avançar etapa →", "Next step →", "Siguiente paso →");
 }
 document.querySelector("#advance")?.addEventListener("click", () => {
   stage = (stage + 1) % steps.length;
@@ -630,6 +712,9 @@ languageButtons.forEach((btn) =>
   btn.addEventListener("click", () => {
     setLanguage(btn.dataset.language);
     remember("portfolio-miguel-language", root.lang);
+    const url = new URL(location.href);
+    url.searchParams.set("lang", root.lang);
+    history.replaceState(history.state, "", url);
   }),
 );
 
@@ -658,7 +743,7 @@ async function copyContact(value, feedback = document.querySelector("#feedback")
   clearTimeout(notices.get(feedback));
   try {
     await navigator.clipboard.writeText(value);
-    feedback.textContent = localize("Copiado!", "Copied!");
+    feedback.textContent = localize("Copiado!", "Copied!", "¡Copiado!");
     pop(feedback);
     notices.set(
       feedback,
@@ -668,8 +753,8 @@ async function copyContact(value, feedback = document.querySelector("#feedback")
     const field = document.createElement("input");
     field.readOnly = true;
     field.value = value;
-    field.setAttribute("aria-label", localize("Copie manualmente", "Copy manually"));
-    feedback.replaceChildren(localize("Copie manualmente ", "Copy manually "), field);
+    field.setAttribute("aria-label", localize("Copie manualmente", "Copy manually", "Copiá manualmente"));
+    feedback.replaceChildren(localize("Copie manualmente ", "Copy manually ", "Copiá manualmente "), field);
     field.select();
   }
 }
@@ -764,13 +849,13 @@ function observeSections() {
 function motionLabel() {
   root.classList.toggle("paused", paused);
   const label = paused
-    ? localize("Retomar animação", "Resume animation")
-    : localize("Pausar animação", "Pause animation");
+    ? localize("Retomar animação", "Resume animation", "Reanudar animación")
+    : localize("Pausar animação", "Pause animation", "Pausar animación");
   motion.textContent = label;
   quick.title = label;
   const gameMotion = document.querySelector("#game-motion");
   if (gameMotion) {
-    gameMotion.textContent = paused ? localize("Retomar", "Resume") : localize("Pausar", "Pause");
+    gameMotion.textContent = paused ? localize("Retomar", "Resume", "Reanudar") : localize("Pausar", "Pause", "Pausar");
     gameMotion.setAttribute("aria-label", label);
     gameMotion.setAttribute("aria-pressed", paused);
     gameMotion.onclick = toggleMotion;
@@ -882,7 +967,12 @@ document.querySelectorAll("details").forEach((item) =>
   }),
 );
 const translateHome = isCase ? null : setupHome();
-setLanguage(readPref("portfolio-miguel-language") === "en" ? "en" : "pt-BR");
+const pageURL = new URL(location.href);
+const requestedLanguage = pageURL.searchParams.get("lang");
+const savedLanguage = readPref("portfolio-miguel-language");
+const supported = (lang) => Object.hasOwn(translations, lang);
+setLanguage(supported(requestedLanguage) ? requestedLanguage : supported(savedLanguage) ? savedLanguage : "pt-BR");
+if (supported(requestedLanguage)) remember("portfolio-miguel-language", root.lang);
 resizeSky();
 syncMotion();
 observeSections();
@@ -1026,8 +1116,8 @@ function setupMission() {
     next.hidden = !complete;
     next.textContent =
       level === maps.length - 1
-        ? localize("Voltar ao mapa 1", "Back to map 1")
-        : localize("Próximo mapa →", "Next map →");
+        ? localize("Voltar ao mapa 1", "Back to map 1", "Volver al mapa 1")
+        : localize("Próximo mapa →", "Next map →", "Siguiente mapa →");
     const count = path.length - 1;
     undo.disabled = !count;
     line.setAttribute("points", path.map(([x, y]) => x + "," + y).join(" "));
@@ -1041,16 +1131,16 @@ function setupMission() {
       star.setAttribute("aria-disabled", visited);
       star.setAttribute(
         "aria-label",
-        localize("Estrela ", "Star ") + (i + 1) + (visited ? localize(" visitada", " visited") : ""),
+        localize("Estrela ", "Star ", "Estrella ") + (i + 1) + (visited ? localize(" visitada", " visited", " visitada") : ""),
       );
     });
     const label = complete
       ? score === goal
-        ? localize("Rota perfeita!", "Perfect route!")
-        : localize("Missão concluída!", "Mission complete!")
+        ? localize("Rota perfeita!", "Perfect route!", "¡Ruta perfecta!")
+        : localize("Missão concluída!", "Mission complete!", "¡Misión cumplida!")
       : count + " / 5 ✦";
     flight.textContent =
-      localize("Mapa ", "Map ") +
+      localize("Mapa ", "Map ", "Mapa ") +
       (level + 1) +
       "/" +
       maps.length +
@@ -1058,17 +1148,17 @@ function setupMission() {
       label +
       " · " +
       score +
-      localize(" pontos de distância", " distance points") +
+      localize(" pontos de distância", " distance points", " puntos de distancia") +
       " · " +
-      localize("Meta ", "Goal ") +
+      localize("Meta ", "Goal ", "Meta ") +
       goal +
-      (isFinite(best) ? " · " + localize("Recorde ", "Best ") + best : "");
+      (isFinite(best) ? " · " + localize("Recorde ", "Best ", "Récord ") + best : "");
     discovery.hidden = !count;
     if (count) {
       const target = document.getElementById("projeto-" + last[2]);
       discovery.href = "#" + target.id;
       discovery.textContent =
-        localize("Explorar ", "Explore ") + target.querySelector("h3").textContent + " →";
+        localize("Explorar ", "Explore ", "Explorar ") + target.querySelector("h3").textContent + " →";
     }
   }
   discovery.onclick = () => {
@@ -1111,43 +1201,43 @@ function setupMission() {
 function setupBrief() {
   const plans = [
     {
-      name: ["Site", "Website"],
-      intro: ["um site", "a website"],
+      name: ["Site", "Website", "Sitio web"],
+      intro: ["um site", "a website", "un sitio web"],
       example: "revalida",
       features: [
-        ["Apresentação da marca", "Brand introduction"],
-        ["Contato por WhatsApp", "WhatsApp contact"],
-        ["Otimização para buscas", "Search optimization"],
+        ["Apresentação da marca", "Brand introduction", "Presentación de la marca"],
+        ["Contato por WhatsApp", "WhatsApp contact", "Contacto por WhatsApp"],
+        ["Otimização para buscas", "Search optimization", "Optimización para buscadores"],
       ],
     },
     {
-      name: ["Bot para Discord", "Discord bot"],
-      intro: ["um bot para Discord", "a Discord bot"],
+      name: ["Bot para Discord", "Discord bot", "Bot de Discord"],
+      intro: ["um bot para Discord", "a Discord bot", "un bot de Discord"],
       example: "cgex",
       features: [
-        ["Verificação de membros", "Member verification"],
-        ["Tickets de suporte", "Support tickets"],
-        ["Mensagens com embeds", "Embed messages"],
+        ["Verificação de membros", "Member verification", "Verificación de miembros"],
+        ["Tickets de suporte", "Support tickets", "Tickets de soporte"],
+        ["Mensagens com embeds", "Embed messages", "Mensajes con embeds"],
       ],
     },
     {
-      name: ["Painel web", "Dashboard"],
-      intro: ["um painel web", "a web dashboard"],
+      name: ["Painel web", "Dashboard", "Panel web"],
+      intro: ["um painel web", "a web dashboard", "un panel web"],
       example: "cgex",
       features: [
-        ["Métricas semanais", "Weekly metrics"],
-        ["Histórico de atendimento", "Support history"],
-        ["Lista de tickets", "Ticket list"],
+        ["Métricas semanais", "Weekly metrics", "Métricas semanales"],
+        ["Histórico de atendimento", "Support history", "Historial de atención"],
+        ["Lista de tickets", "Ticket list", "Lista de tickets"],
       ],
     },
     {
-      name: ["Experiência interativa", "Interactive experience"],
-      intro: ["uma experiência interativa", "an interactive experience"],
+      name: ["Experiência interativa", "Interactive experience", "Experiencia interactiva"],
+      intro: ["uma experiência interativa", "an interactive experience", "una experiencia interactiva"],
       example: "quimica",
       features: [
-        ["Simulador", "Simulator"],
-        ["Exercícios", "Exercises"],
-        ["Visualização 3D", "3D visualization"],
+        ["Simulador", "Simulator", "Simulador"],
+        ["Exercícios", "Exercises", "Ejercicios"],
+        ["Visualização 3D", "3D visualization", "Visualización 3D"],
       ],
     },
   ];
@@ -1164,12 +1254,12 @@ function setupBrief() {
     const plan = plans[index];
     const features = [...chosen[index]].map((i) => localize(...plan.features[i]));
     const msg =
-      localize("Oi, Miguel! Queria conversar sobre ", "Hi Miguel! I'd like to discuss ") +
+      localize("Oi, Miguel! Queria conversar sobre ", "Hi Miguel! I'd like to discuss ", "¡Hola, Miguel! Me gustaría hablar sobre ") +
       localize(...plan.intro) +
       ".";
     result.textContent = [
       msg,
-      features.length ? localize("Recursos: ", "Features: ") + features.join(", ") + "." : "",
+      features.length ? localize("Recursos: ", "Features: ", "Funciones: ") + features.join(", ") + "." : "",
       note.value.trim(),
     ]
       .filter(Boolean)
@@ -1185,7 +1275,7 @@ function setupBrief() {
     const target = document.querySelector("#projeto-" + project);
     example.href = "#" + target.id;
     example.textContent =
-      localize("Ver exemplo: ", "View example: ") + target.querySelector("h3").textContent + " →";
+      localize("Ver exemplo: ", "View example: ", "Ver ejemplo: ") + target.querySelector("h3").textContent + " →";
   }
   const buttons = plans.map((plan, i) => {
     const b = document.createElement("button");
@@ -1221,6 +1311,7 @@ function setupBrief() {
     note.placeholder = localize(
       "Para quem é o projeto? O que ele precisa resolver?",
       "Who is it for? What should it do?",
+      "¿Para quién es el proyecto? ¿Qué problema debería resolver?",
     );
     refresh();
   }
